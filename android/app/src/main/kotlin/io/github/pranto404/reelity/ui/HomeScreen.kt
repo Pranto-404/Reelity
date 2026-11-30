@@ -44,6 +44,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -65,7 +66,7 @@ import java.text.DateFormat
 import java.time.LocalDate
 import java.util.Date
 import java.time.format.TextStyle
-import java.util.Locale
+
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -242,7 +243,7 @@ private fun AppRow(app: TargetApp, ms: Long, limitMin: Int, installed: Boolean, 
                 Text(note, style = MaterialTheme.typography.bodySmall, color = if (over) colors.error else colors.onSurfaceVariant, modifier = Modifier.weight(1f))
                 if (!installed) Text(stringResource(R.string.not_installed), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             }
-            val clock = DateFormat.getTimeInstance(DateFormat.SHORT)
+            val clock = DateFormat.getTimeInstance(DateFormat.SHORT, LocalConfiguration.current.locales[0])
             when (status) {
                 is BlockStatus.OnBreak -> Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.status_break, clock.format(Date(status.until))), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
@@ -275,7 +276,7 @@ private fun WeekCard(week: List<Pair<LocalDate, Long>>) {
                                 .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp))
                                 .background(if (i == week.lastIndex) colors.primary else colors.primary.copy(alpha = 0.45f)),
                         )
-                        Text(day.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()), style = MaterialTheme.typography.labelSmall)
+                        Text(day.dayOfWeek.getDisplayName(TextStyle.SHORT, LocalConfiguration.current.locales[0]), style = MaterialTheme.typography.labelSmall)
                     }
                 }
             }
