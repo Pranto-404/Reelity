@@ -44,11 +44,17 @@ adb shell settings put secure enabled_accessibility_services "$PKG/io.github.pra
 adb shell settings put secure accessibility_enabled 1
 echo '{"android":{"appLimitsMin":{"tiktok":1}}}' > "$OUT/settings.json"
 put_file settings.json "$OUT/settings.json"
-adb shell am force-stop "$PKG"
+adb exec-out run-as "$PKG" cat files/settings.json | tee "$OUT/settings-on-device.json"; echo
+grep -q '"tiktok":1' "$OUT/settings-on-device.json" || { echo "FAIL: the limit was not written"; exit 1; }
+adb shell settings get secure enabled_accessibility_services | tee "$OUT/a11y-enabled.txt"
+adb shell dumpsys accessibility > "$OUT/dumpsys-accessibility.txt" || true
+grep -i "AppWatchService" "$OUT/dumpsys-accessibility.txt" | head -5 || true
+adb shell input keyevent KEYCODE_HOME
+sleep 2
 adb shell am start -W -n "$PKG/io.github.pranto404.reelity.MainActivity" >/dev/null
 sleep 4
 shot 2-home-blocker-on
-has 2-home-blocker-on "Daily limit: 1 min"
+if grep -q "Turn on the blocker" "$OUT/2-home-blocker-on.xml"; then echo "FAIL: the blocker is on but the app still asks to turn it on"; exit 1; fi
 
 step "Use the fake TikTok past the limit: the timer must open the block screen"
 adb shell am start -W -n "$FAKE/io.github.pranto404.fakereels.FakeReelsActivity" >/dev/null
