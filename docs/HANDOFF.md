@@ -11,6 +11,17 @@
 >    captures from that phone. Google Play later ($25 account, 12 testers x 14 days).
 > Each step = one small PR; update this block after each.
 >
+> **Status 2026-12-01: Android 0.4.0 released (android-v0.4.0), two APKs.** reelity-0.4.0.apk = **reels** flavor:
+> ReelService (accessibility; ids/geometry only, flagIncludeNotImportantViews) detects YouTube reel_recycler, Instagram
+> clips_viewer_view_pager, TikTok view_pager_layout_wrapper/feed_view_pager (core IdCoverageDetector), counts reels
+> (2 s rule, swipe = next) and reel time (stats.json), blocks only reel screens; Leave = GLOBAL_ACTION_BACK. Facebook:
+> no ids known, needs phone captures. reelity-lite-0.4.0.apk = **lite** flavor: no accessibility (Play Protect
+> enhanced fraud protection blocks a11y sideloads, e.g. on the owner's work-managed Nothing 3a), WatchService +
+> overlay, whole-app limits. New "No restriction" (block.on=false, default). Mode.kt per flavor is the seam.
+> android-e2e.yml tests both flavors with :fakereels (FakeReelsActivity + ReelsActivity). Release workflow publishes
+> both APKs. Site links both (update R in site/index.html + site/install.html per release). Open: Facebook reels,
+> QC items not yet done (port weakens/changePolicy, heartbeat card, nudges/focus/schedules parity), Play Store.
+>
 > **Status 2026-11-30 (evening):** ALL THREE STEPS SHIPPED. Site live at https://reelity-app.vercel.app (animated demo, gates,
 > levels, try-it demo, APK download, phone install guide). Android **0.2.0 beta** published as GitHub pre-release
 > `android-v0.2.0` (signed APK, 1.1 MB): time per app (Usage access), per-app limits, whole-app block screen with levels,
