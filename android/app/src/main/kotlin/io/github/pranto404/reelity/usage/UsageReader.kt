@@ -58,10 +58,10 @@ object UsageReader {
         return sumByApp(sessions, from, to)
     }
 
-    /** The package that most recently came to the front (any app), or null when unknown. Used to re-check later. */
-    fun lastResumedPackage(context: Context, now: Long = System.currentTimeMillis()): String? {
+    /** The package that most recently came to the front between [from] and [now] (any app), or null if none did. */
+    fun lastResumedPackage(context: Context, from: Long, now: Long = System.currentTimeMillis()): String? {
         val usm = context.getSystemService(UsageStatsManager::class.java) ?: return null
-        val events = usm.queryEvents(now - 30 * 60 * 1000L, now) ?: return null
+        val events = usm.queryEvents(from, now) ?: return null
         var last: String? = null
         val e = UsageEvents.Event()
         while (events.hasNextEvent()) {

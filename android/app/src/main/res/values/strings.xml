@@ -21,11 +21,9 @@
     <string name="week_unit">Minutes per day on all four apps.</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
-    <string name="watch_service_label">Reelity blocker</string>
-    <string name="watch_service_description">Lets Reelity show its block screen when YouTube, Instagram, TikTok or Facebook is over your daily limit. It only learns which of these apps came to the front. It cannot see what is on the screen, read text or touch anything, and nothing leaves your phone.</string>
-    <string name="blocker_title">Turn on the blocker</string>
-    <string name="blocker_body">To show the block screen when you reach a limit, Reelity needs its accessibility service. It only learns which reel app is open, never what is on the screen.</string>
-    <string name="blocker_hint">Open Accessibility, tap Reelity blocker (it may be under Installed apps or Downloaded apps) and turn it on.</string>
+    <string name="blocker_title">Allow the block screen</string>
+    <string name="blocker_body">To show the block screen when you reach a limit, Reelity needs "Display over other apps". It only opens its own block screen; it cannot see or change what other apps show.</string>
+    <string name="blocker_hint">Turn on Reelity in the list that opens, then come back.</string>
     <string name="level_title">Restriction level</string>
     <string name="level_gentle">Less restriction</string>
     <string name="level_balanced">Restricted (default)</string>
@@ -49,4 +47,7 @@
     <string name="block_unlock">Unblock for %1$d minutes</string>
     <string name="block_refused">Unblocking is not possible right now.</string>
     <string name="block_privacy">Reelity sees only which app is open. Nothing leaves your phone.</string>
+    <string name="watch_channel">Limit watcher</string>
+    <string name="watch_title">Reelity is keeping your limits</string>
+    <string name="watch_text">Counts time on reel apps on this phone only.</string>
 </resources>

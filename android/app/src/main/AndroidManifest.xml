@@ -12,6 +12,14 @@
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
 
+    <!-- The limit watcher: a quiet foreground service, "Display over other apps" (lets it open the block screen from the
+         background), restart after reboot, and its notification on Android 13+. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!-- The reel apps Reelity may see (instead of QUERY_ALL_PACKAGES). Same list as TargetApp.kt. -->
     <queries>
         <package android:name="com.google.android.youtube" />
@@ -51,20 +59,26 @@
             android:taskAffinity=""
             android:theme="@style/Theme.Reelity" />
 
-        <!-- Whole-app watcher. Exported only because the system binds it; BIND_ACCESSIBILITY_SERVICE means only the
-             system can. It hears only window changes of the 8 target apps and reads their package name. -->
+        <!-- Limit watcher (no accessibility service, so the app installs from the web on any phone). It reads which app
+             is in front from Usage access while the screen is on. specialUse: enforcing the user's own daily limits. -->
         <service
-            android:name=".a11y.AppWatchService"
-            android:exported="true"
-            android:label="@string/watch_service_label"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/app_watch_service" />
+            android:name=".watch.WatchService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Enforces the daily app time limits the user set, by showing a block screen over the limited app." />
         </service>
+
+        <!-- Restarts the watcher after a reboot or an update. Not exported: only the system sends these broadcasts. -->
+        <receiver
+            android:name=".watch.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <!-- Exported receiver from profileinstaller (via activity) that only adb and benchmark tools use.
              Baseline profiles are still installed at startup by its initializer.

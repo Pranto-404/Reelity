@@ -1,6 +1,6 @@
 package io.github.pranto404.reelity.ui
 
-import android.content.ComponentName
+import android.net.Uri
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
@@ -55,7 +55,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.pranto404.reelity.DebugMenu
 import io.github.pranto404.reelity.R
-import io.github.pranto404.reelity.a11y.AppWatchService
 import io.github.pranto404.reelity.apps.TargetApp
 import io.github.pranto404.reelity.block.Gate
 import io.github.pranto404.reelity.core.BlockLevel
@@ -126,7 +125,7 @@ fun HomeScreen(refresh: Int, modifier: Modifier = Modifier) {
                 !d.access -> AccessCard { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
                 else -> {
                     TodayCard(d.today.values.sum())
-                    if (!d.serviceOn) BlockerCard { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                    if (!d.serviceOn) BlockerCard { context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName))) }
                     notice?.let { Text(stringResource(it), color = colors.error, style = MaterialTheme.typography.bodyMedium) }
                     TargetApp.entries.forEach { app ->
                         AppRow(
@@ -314,11 +313,8 @@ private fun LimitDialog(app: TargetApp, current: Int, onDismiss: () -> Unit, onP
     )
 }
 
-/** Whether the user turned on Reelity's accessibility service (Settings > Accessibility). */
-private fun watcherOn(context: Context): Boolean {
-    val enabled = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
-    val mine = ComponentName(context, AppWatchService::class.java)
-    return enabled.split(':').any { ComponentName.unflattenFromString(it) == mine }
+/** Whether "Display over other apps" is allowed, which the limit watcher needs to open the block screen. */
+private fun watcherOn(context: Context): Boolean = Settings.canDrawOverlays(context)
 }
 
 @Composable

@@ -129,6 +129,12 @@ abstract class PrivacyCheck : DefaultTask() {
         val allowedPermissions = setOf(
             "${applicationId.get()}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
             "android.permission.PACKAGE_USAGE_STATS",
+            // The limit watcher (no accessibility service): quiet foreground service, block screen over apps, boot restart.
+            "android.permission.FOREGROUND_SERVICE",
+            "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
+            "android.permission.SYSTEM_ALERT_WINDOW",
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            "android.permission.POST_NOTIFICATIONS",
         )
         val permissionTags =
             listOf("uses-permission", "uses-permission-sdk-23", "permission", "permission-group", "permission-tree")

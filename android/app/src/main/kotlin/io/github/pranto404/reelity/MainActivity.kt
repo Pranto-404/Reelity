@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.mutableIntStateOf
 import io.github.pranto404.reelity.ui.HomeScreen
 import io.github.pranto404.reelity.ui.theme.ReelityTheme
+import io.github.pranto404.reelity.watch.WatchService
 
 class MainActivity : ComponentActivity() {
     /** Bumped every time the app comes to the front, so the home screen re-reads usage (e.g. after granting access). */
@@ -25,5 +26,6 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         refresh.intValue++
+        WatchService.startIfReady(this)
     }
 }
