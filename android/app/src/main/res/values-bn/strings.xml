@@ -20,11 +20,9 @@
     <string name="week_unit">চারটা অ্যাপে প্রতিদিন কত মিনিট।</string>
     <string name="save">সেভ করুন</string>
     <string name="cancel">বাতিল</string>
-    <string name="watch_service_label">Reelity ব্লকার</string>
-    <string name="watch_service_description">YouTube, Instagram, TikTok বা Facebook দৈনিক লিমিট পার হলে Reelity-কে ব্লক স্ক্রিন দেখাতে দেয়। এটা শুধু জানে এই অ্যাপগুলোর কোনটা সামনে এলো। স্ক্রিনে কী আছে দেখতে, লেখা পড়তে বা কিছু চাপতে পারে না, আর কিছুই ফোনের বাইরে যায় না।</string>
-    <string name="blocker_title">ব্লকার চালু করুন</string>
-    <string name="blocker_body">লিমিট শেষ হলে ব্লক স্ক্রিন দেখাতে Reelity-র অ্যাক্সেসিবিলিটি সার্ভিস লাগে। এটা শুধু জানে কোন রিল অ্যাপ খোলা, স্ক্রিনে কী আছে তা কখনো না।</string>
-    <string name="blocker_hint">Accessibility খুলুন, Reelity ব্লকার-এ ট্যাপ করুন (Installed apps বা Downloaded apps-এর ভেতরে থাকতে পারে) আর চালু করুন।</string>
+    <string name="blocker_title">ব্লক স্ক্রিনের অনুমতি দিন</string>
+    <string name="blocker_body">লিমিট শেষ হলে ব্লক স্ক্রিন দেখাতে Reelity-র "Display over other apps" অনুমতি লাগে। এটা শুধু নিজের ব্লক স্ক্রিন খোলে; অন্য অ্যাপে কী দেখাচ্ছে তা দেখতে বা বদলাতে পারে না।</string>
+    <string name="blocker_hint">যে তালিকা খুলবে সেখানে Reelity চালু করে ফিরে আসুন।</string>
     <string name="level_title">কড়াকড়ির লেভেল</string>
     <string name="level_gentle">কম কড়া</string>
     <string name="level_balanced">কড়া (ডিফল্ট)</string>
@@ -48,4 +46,7 @@
     <string name="block_unlock">%1$d মিনিটের জন্য আনব্লক</string>
     <string name="block_refused">এখন আনব্লক করা সম্ভব না।</string>
     <string name="block_privacy">Reelity শুধু দেখে কোন অ্যাপ খোলা। কিছুই ফোনের বাইরে যায় না।</string>
+    <string name="watch_channel">লিমিট পাহারা</string>
+    <string name="watch_title">Reelity আপনার লিমিট পাহারা দিচ্ছে</string>
+    <string name="watch_text">রিল অ্যাপের সময় শুধু এই ফোনেই গোনে।</string>
 </resources>
