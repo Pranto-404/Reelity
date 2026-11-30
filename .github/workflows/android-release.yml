@@ -51,7 +51,7 @@ jobs:
         env:
           RELEASE_KEYSTORE: ${{ runner.temp }}/release.p12
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        run: ./gradlew --stacktrace :core:test :app:testReleaseUnitTest :app:privacyCheck :app:assembleRelease
+        run: ./gradlew --stacktrace :core:test :app:testDebugUnitTest :app:privacyCheck :app:assembleRelease
 
       - name: Verify the signature and name the file
         run: |
