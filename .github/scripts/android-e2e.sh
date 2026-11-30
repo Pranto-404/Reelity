@@ -57,10 +57,11 @@ snap() { adb exec-out screencap -p > "$OUT/$1.png"; }
 # Fails unless the focused window belongs to $1.
 in_front() { focus | tee "$OUT/$2-focus.txt"; grep -q "$1" "$OUT/$2-focus.txt" || { echo "FAIL: $1 is not in front ($2)"; exit 1; }; }
 
-step "Install Reelity (debug) and the fake reel app"
-adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+step "LITE build: install Reelity Lite (debug) and the fake reel app"
+adb install -r android/app/build/outputs/apk/lite/debug/app-lite-debug.apk
 adb install -r android/fakereels/build/outputs/apk/debug/fakereels-debug.apk
 adb shell appops set "$PKG" GET_USAGE_STATS allow
+adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
 
 step "Home screen sees usage access and asks for the blocker"
 adb shell am start -W -n "$PKG/io.github.pranto404.reelity.MainActivity" >/dev/null
@@ -72,7 +73,7 @@ has 1-home "Allow the block screen"
 step "Allow the block screen (display over other apps) and set a 1-minute TikTok limit"
 adb shell appops set "$PKG" SYSTEM_ALERT_WINDOW allow
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
-echo '{"android":{"appLimitsMin":{"tiktok":1}}}' > "$OUT/settings.json"
+echo '{"block":{"on":true,"level":"balanced"},"android":{"appLimitsMin":{"tiktok":1}}}' > "$OUT/settings.json"
 put_file settings.json "$OUT/settings.json"
 adb exec-out run-as "$PKG" cat files/settings.json | tee "$OUT/settings-on-device.json"; echo
 grep -q '"tiktok":1' "$OUT/settings-on-device.json" || { echo "FAIL: the limit was not written"; exit 1; }
@@ -132,6 +133,44 @@ adb shell input keyevent KEYCODE_BACK
 sleep 3
 focus | tee "$OUT/focus-after-leave.txt"
 if grep -q "$FAKE\|BlockActivity" "$OUT/focus-after-leave.txt"; then echo "FAIL: still in the reel app or the block screen after Back"; exit 1; fi
+
+
+step "REELS build: install it and turn on the reel blocker"
+adb uninstall "$PKG" >/dev/null || true
+adb install -r android/app/build/outputs/apk/reels/debug/app-reels-debug.apk
+adb shell settings put secure enabled_accessibility_services "$PKG/io.github.pranto404.reelity.a11y.ReelService"
+adb shell settings put secure accessibility_enabled 1
+adb shell am start -W -n "$PKG/io.github.pranto404.reelity.MainActivity" >/dev/null
+sleep 4
+snap r0-home
+echo '{"block":{"on":true,"level":"balanced"},"android":{"appLimitsMin":{"tiktok":1}}}' > "$OUT/settings.json"
+put_file settings.json "$OUT/settings.json"
+adb shell input keyevent KEYCODE_HOME
+sleep 2
+
+step "The fake TikTok's normal screen is not blocked"
+adb shell am start -W -n "$FAKE/io.github.pranto404.fakereels.FakeReelsActivity" >/dev/null
+sleep 8
+in_front FakeReelsActivity r1-normal
+
+step "Its reels screen is counted and blocked after the 1-minute limit"
+adb shell am start -W -n "$FAKE/io.github.pranto404.fakereels.ReelsActivity" >/dev/null
+sleep 75
+snap r2-blocked
+in_front BlockActivity r2-blocked
+
+step "Leave reels: back in the app's normal screen, not the home screen"
+adb shell input keyevent KEYCODE_BACK
+sleep 4
+snap r3-left
+in_front FakeReelsActivity r3-left
+adb exec-out run-as "$PKG" cat files/stats.json | tee "$OUT/stats.json"; echo
+python3 - "$OUT/stats.json" <<'PY' || { echo "FAIL: reels or reel time were not counted"; exit 1; }
+import json, sys
+day = list(json.load(open(sys.argv[1])).values())[-1]["tiktok"]
+assert day["r"] >= 1 and day["s"] >= 50, day
+print("counted", day)
+PY
 
 echo
 echo "ALL E2E CHECKS PASSED"

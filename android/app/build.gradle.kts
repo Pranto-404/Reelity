@@ -45,6 +45,21 @@ android {
         }
     }
 
+    // Two downloads (ARCHITECTURE: distribution). "reels" blocks and counts only the Reels/Shorts screens with an
+    // accessibility service. "lite" has no accessibility service (Play Protect blocks web-installed apps with one on
+    // some phones) and limits whole apps from Usage access instead.
+    flavorDimensions += "dist"
+    productFlavors {
+        create("reels") {
+            dimension = "dist"
+            isDefault = true
+        }
+        create("lite") {
+            dimension = "dist"
+            versionNameSuffix = "-lite"
+        }
+    }
+
     buildTypes {
         debug {
             // Installs next to the Play build, and each CI debug APK installs over the previous one.
@@ -129,7 +144,7 @@ abstract class PrivacyCheck : DefaultTask() {
         val allowedPermissions = setOf(
             "${applicationId.get()}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
             "android.permission.PACKAGE_USAGE_STATS",
-            // The limit watcher (no accessibility service): quiet foreground service, block screen over apps, boot restart.
+            // Lite: the limit watcher (no accessibility service): quiet foreground service, block screen over apps, boot restart.
             "android.permission.FOREGROUND_SERVICE",
             "android.permission.FOREGROUND_SERVICE_SPECIAL_USE",
             "android.permission.SYSTEM_ALERT_WINDOW",

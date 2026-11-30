@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="block_title">%1$s-এর সময় শেষ</string>
+    <string name="block_leave">%1$s ছেড়ে যান</string>
+    <string name="blocker_title">ব্লক স্ক্রিনের অনুমতি দিন</string>
+    <string name="blocker_body">লিমিট শেষ হলে ব্লক স্ক্রিন দেখাতে Reelity-র "Display over other apps" অনুমতি লাগে। এটা শুধু নিজের ব্লক স্ক্রিন খোলে; অন্য অ্যাপে কী দেখাচ্ছে তা দেখতে বা বদলাতে পারে না।</string>
+    <string name="blocker_hint">যে তালিকা খুলবে সেখানে Reelity চালু করে ফিরে আসুন।</string>
+    <string name="home_today_title">আজ রিল অ্যাপে</string>
+    <string name="home_next">Lite ভার্সন: পুরো অ্যাপের লিমিট। Reels ভার্সন শুধু Reels আর Shorts স্ক্রিন ব্লক করে।</string>
+</resources>

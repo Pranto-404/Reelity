@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +46,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import io.github.pranto404.reelity.Mode
 import io.github.pranto404.reelity.R
 import io.github.pranto404.reelity.apps.TargetApp
 import io.github.pranto404.reelity.core.BlockRules
@@ -82,13 +84,18 @@ class BlockActivity : ComponentActivity() {
         showing = false
         super.onStop()
         // Leaving the screen any other way than an unblock also leaves the reel app behind.
-        if (!isFinishing) finish()
+        if (!isFinishing && !isChangingConfigurations) finish()
     }
 
-    private fun leave() {
-        startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        finish()
+    /** A second block request (another app) while this screen is open: show that app instead. */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        recreate()
     }
+
+    /** Lite: go home. Reels: close and step back out of the reel viewer only. */
+    private fun leave() = Mode.leave(this)
 
     companion object {
         const val EXTRA_APP = "app"
@@ -105,9 +112,9 @@ private enum class Step { MAIN, WAIT, TYPE }
 private fun BlockScreen(app: TargetApp, onLeave: () -> Unit, onUnlocked: () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     var view by remember { mutableStateOf(Gate.view(context, app)) }
-    var step by remember { mutableStateOf(Step.MAIN) }
-    var left by remember { mutableIntStateOf(view.level.rules.waitSec) }
-    var typed by remember { mutableStateOf("") }
+    var step by rememberSaveable { mutableStateOf(Step.MAIN) }
+    var left by rememberSaveable { mutableIntStateOf(view.level.rules.waitSec) }
+    var typed by rememberSaveable { mutableStateOf("") }
     var refused by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]

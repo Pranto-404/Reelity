@@ -51,6 +51,17 @@ class SettingsStore(context: Context) {
         write(json)
     }
 
+    /** False = "No restriction": count only, never block (the default, as in the extension). */
+    fun blockingOn(): Boolean = read().optJSONObject("block")?.optBoolean("on", false) ?: false
+
+    @Synchronized
+    fun setBlocking(on: Boolean) {
+        val json = read()
+        val block = json.optJSONObject("block") ?: JSONObject().also { json.put("block", it) }
+        block.put("on", on)
+        write(json)
+    }
+
     /** The restriction level key (`gentle`, `balanced`, `strict`), as in the extension; balanced by default. */
     fun level(): BlockLevel = BlockLevel.fromKey(read().optJSONObject("block")?.optString("level"))
 

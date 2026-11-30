@@ -39,8 +39,10 @@ jobs:
         run: >
           ./gradlew --stacktrace
           :core:test
-          :app:testDebugUnitTest
-          :app:lintDebug
+          :app:testReelsDebugUnitTest
+          :app:testLiteDebugUnitTest
+          :app:lintReelsDebug
+          :app:lintLiteDebug
           :app:privacyCheck
           :app:assembleDebug
           :app:bundleRelease
@@ -49,7 +51,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: reelity-debug-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: android/app/build/outputs/apk/*/debug/*.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -57,14 +59,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: reelity-release-aab
-          path: android/app/build/outputs/bundle/release/*.aab
+          path: android/app/build/outputs/bundle/*Release/*.aab
           if-no-files-found: error
           retention-days: 14
 
       - name: Sizes
         run: |
-          aab=$(ls app/build/outputs/bundle/release/*.aab)
-          apk=$(ls app/build/outputs/apk/debug/*.apk)
+          aab=$(ls app/build/outputs/bundle/reelsRelease/*.aab)
+          apk=$(ls app/build/outputs/apk/reels/debug/*.apk)
           row() { echo "| $1 | $(numfmt --to=iec-i --suffix=B --format=%.1f "$(stat -c%s "$2")") | $(stat -c%s "$2") |"; }
           {
             echo "### Android sizes"

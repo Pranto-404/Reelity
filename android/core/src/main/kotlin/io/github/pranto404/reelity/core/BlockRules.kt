@@ -69,8 +69,11 @@ object BlockRules {
         val breakUntil = now + rules.breakMin * MINUTE
         val unlocks = (state.unlocks + now).takeLast(AppBlockState.MAX_UNLOCKS)
         val strikes = recentUnlocks(state, rules, now) + 1
-        val lockUntil = if (strikes >= rules.strikes) breakUntil + rules.lockHours * HOUR else state.lockUntil
-        return AppBlockState(breakUntil = breakUntil, lockUntil = lockUntil, unlocks = unlocks)
+        if (strikes >= rules.strikes) {
+            // Last strike: a lockout follows the break, and the strike history starts clean (as core.js applyUnlock).
+            return AppBlockState(breakUntil = breakUntil, lockUntil = breakUntil + rules.lockHours * HOUR, unlocks = emptyList())
+        }
+        return AppBlockState(breakUntil = breakUntil, lockUntil = state.lockUntil, unlocks = unlocks)
     }
 
     /** "Block now": ends a running break early (a lockout that follows it starts now). */

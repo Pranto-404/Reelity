@@ -1,5 +1,6 @@
 package io.github.pranto404.reelity.usage
 
+import android.annotation.SuppressLint
 import android.app.AppOpsManager
 import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
@@ -14,6 +15,8 @@ import java.time.ZoneId
  * Time each reel app was on screen, read on demand from Android's own usage history (Usage access).
  * Nothing is stored or sent: the numbers are computed when a screen asks for them. Only the four target apps count.
  */
+// Callers check hasAccess() first; the Reels build never calls this (it has no Usage access permission).
+@SuppressLint("MissingPermission")
 object UsageReader {
     // UsageEvents.Event types as plain numbers, so the code also compiles cleanly for minSdk 26
     // (ACTIVITY_RESUMED/PAUSED are the API 29 names of MOVE_TO_FOREGROUND/BACKGROUND).

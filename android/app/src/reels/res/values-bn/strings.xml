@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reel_service_label">Reelity রিল ব্লকার</string>
+    <string name="reel_service_description">YouTube, Instagram আর TikTok-এর শুধু Reels আর Shorts স্ক্রিন গুনতে আর ব্লক করতে Reelity-কে দেয়। এটা এই অ্যাপগুলোর স্ক্রিনের অংশের নাম আর অবস্থান দেখে, কোনো লেখা পড়ে না, আর রিল থেকে বের করতে Back চাপতে পারে। কিছুই ফোনের বাইরে যায় না।</string>
+    <string name="block_title">%1$s রিলের সময় শেষ</string>
+    <string name="block_leave">%1$s রিল ছেড়ে যান</string>
+    <string name="blocker_title">রিল ব্লকার চালু করুন</string>
+    <string name="blocker_body">রিল গুনতে আর শুধু Reels/Shorts স্ক্রিন ব্লক করতে Reelity-র অ্যাক্সেসিবিলিটি সার্ভিস লাগে। অ্যাপের বাকি অংশ ব্যবহার করা যায়। স্ক্রিনের কোনো লেখা পড়ে না।</string>
+    <string name="blocker_hint">Accessibility খুলে Reelity রিল ব্লকার-এ ট্যাপ করে চালু করুন। ধূসর হয়ে থাকলে: Settings > Apps > Reelity > ⋮ > Allow restricted settings।</string>
+    <string name="home_today_title">আজ রিলে</string>
+    <string name="home_next">Facebook রিল: আসল ফোনে টেস্টের পর আসছে। YouTube Shorts, Instagram Reels আর TikTok এখনই কাজ করে।</string>
+</resources>
