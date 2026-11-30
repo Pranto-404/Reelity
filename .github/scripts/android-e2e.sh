@@ -8,7 +8,20 @@ FAKE=com.zhiliaoapp.musically
 OUT=e2e-out
 mkdir -p "$OUT"
 step() { echo; echo "=== $*"; }
-shot() { adb exec-out screencap -p > "$OUT/$1.png"; adb shell uiautomator dump /sdcard/ui.xml >/dev/null; adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null; }
+# Screenshot plus a fresh dump of the screen's text (uiautomator sometimes fails once; never reuse an old dump).
+shot() {
+  adb exec-out screencap -p > "$OUT/$1.png"
+  for _ in 1 2 3 4 5 6; do
+    adb shell rm -f /sdcard/ui.xml
+    if adb shell uiautomator dump /sdcard/ui.xml 2>&1 | grep -q "dumped to"; then
+      adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null
+      return 0
+    fi
+    sleep 2
+  done
+  echo "FAIL: could not read the screen for $1"
+  exit 1
+}
 has() { grep -q "$2" "$OUT/$1.xml" || { echo "FAIL: '$2' not on screen in $1"; exit 1; }; }
 # Taps the centre of the first node whose text contains $2 in dump $1.
 tap() {
