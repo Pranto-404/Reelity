@@ -1,6 +1,6 @@
 # Reelity privacy policy
 
-_Last updated: [DATE]_
+_Last updated: 30 November 2026_
 
 Reelity is a browser extension that counts the short videos you watch (YouTube Shorts, Instagram Reels, TikTok and Facebook Reels) and the time you spend on them. It is built so that your data never leaves your device.
 
@@ -56,6 +56,6 @@ If this policy changes, the updated version will be published at this address wi
 
 ## Contact
 
-[YOUR CONTACT EMAIL OR WEBSITE]
+Questions or problems: open an issue at https://github.com/Pranto-404/Reelity/issues. Website: https://reelity-app.vercel.app
 
 _Reelity is not affiliated with, endorsed by, or sponsored by YouTube, Google, Instagram, Facebook, Meta or TikTok. Those names belong to their owners and are used only to say where the extension works._

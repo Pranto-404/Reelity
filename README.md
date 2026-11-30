@@ -7,6 +7,8 @@
 **Know your scroll. Stay in control.**
 Count your Shorts, Reels and TikToks, and block them when you want your time back. Everything stays on your device.
 
+**Website: [reelity-app.vercel.app](https://reelity-app.vercel.app)**
+
 [![CI](https://github.com/Pranto-404/Reel-meter/actions/workflows/ci.yml/badge.svg)](https://github.com/Pranto-404/Reel-meter/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Pranto-404/Reel-meter?label=release)](https://github.com/Pranto-404/Reel-meter/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
