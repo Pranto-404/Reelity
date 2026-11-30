@@ -1,5 +1,16 @@
 # Reelity: handoff notes (read this first after a context reset)
 
+> **Plan from 2026-11-30 (owner's choices): website + extension + phone app, step by step.**
+> 1. **Website** in `site/` (static, no trackers, blue-to-teal app brand, English + Bangla on the home page), hosted on
+>    **Vercel free** (team "Challanger", project `reelity`, root directory `site`, auto-deploys from `main`).
+> 2. **Extension:** site links the GitHub release zips (`v1.4.0`) with an install guide; privacy policy lives at `/privacy`.
+>    Store submissions later (owner accounts).
+> 3. **Phone app, whole-app first:** time per app (usage access), dashboard, daily limits, block screen with the three
+>    levels and strikes for YouTube/Instagram/TikTok/Facebook; signed APK on GitHub Releases, linked from the site.
+>    Tested on the owner's **personal** Android phone (model still to ask). Reel-only counting comes after Detection-lab
+>    captures from that phone. Google Play later ($25 account, 12 testers x 14 days).
+> Each step = one small PR; update this block after each.
+
 > **Latest (2026-11-15):** M1 detection spike merged (PR 13): debug-only accessibility service + Detection lab + disclosure screen. Owner phone: Nothing Phone (3a), Android 17 (issue 9). The debug APK was downloaded to D:eel appphone-testeelity-test.apk (git-ignored) and sent to the owner. Waiting for: the owner installs it, labels reel / not-reel screens in each app, exports the captures and sends the JSON file; then write the real Detector rules in :core from those captures (M1 done), then M2. Repo was renamed to github.com/Pranto-404/Reelity (origin updated). Release AAB is about 2.1 MB.
 >
 > M0 (repo restructure) is done: extension in `extension/`, Android skeleton in `android/` (built only by CI; the debug APK and unsigned AAB are artifacts of the "Android build" job), shared rule tests in `shared/test-vectors/`, one required check "CI result", per-product tags `ext-vX.Y.Z` / `android-vX.Y.Z`, labels, milestones M0-M6 and owner issues 8-10. The GitHub CLI is installed and signed in (from Git Bash: "/c/Program Files/GitHub CLI/gh.exe"). Next: M1 detection spike (needs the owner's phone, issue 9).
