@@ -1,5 +1,7 @@
 package io.github.pranto404.reelity.ui
 
+import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.Image
@@ -53,10 +55,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.pranto404.reelity.DebugMenu
 import io.github.pranto404.reelity.R
+import io.github.pranto404.reelity.a11y.AppWatchService
 import io.github.pranto404.reelity.apps.TargetApp
+import io.github.pranto404.reelity.block.Gate
+import io.github.pranto404.reelity.core.BlockLevel
+import io.github.pranto404.reelity.core.BlockStatus
 import io.github.pranto404.reelity.store.SettingsStore
 import io.github.pranto404.reelity.usage.UsageReader
+import java.text.DateFormat
 import java.time.LocalDate
+import java.util.Date
 import java.time.format.TextStyle
 
 import kotlinx.coroutines.Dispatchers
@@ -68,7 +76,13 @@ private data class HomeData(
     val week: List<Pair<LocalDate, Long>> = emptyList(),
     val installed: Set<TargetApp> = emptySet(),
     val limits: Map<TargetApp, Int> = emptyMap(),
-)
+    val status: Map<TargetApp, BlockStatus> = emptyMap(),
+    val level: BlockLevel = BlockLevel.DEFAULT,
+    val serviceOn: Boolean = false,
+) {
+    /** Something is blocked, locked or on a break: settings may not be loosened now. */
+    val active: Boolean get() = status.values.any { it !is BlockStatus.Open }
+}
 
 /**
  * The first real screen: today's time on each reel app, the daily limits and the last 7 days.
@@ -81,6 +95,7 @@ fun HomeScreen(refresh: Int, modifier: Modifier = Modifier) {
     var data by remember { mutableStateOf<HomeData?>(null) }
     var reload by remember { mutableStateOf(0) }
     var editing by remember { mutableStateOf<TargetApp?>(null) }
+    var notice by remember { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(refresh, reload) {
         data = withContext(Dispatchers.Default) {
@@ -91,6 +106,9 @@ fun HomeScreen(refresh: Int, modifier: Modifier = Modifier) {
                 week = if (access) UsageReader.lastDays(context) else emptyList(),
                 installed = TargetApp.entries.filter { it.isInstalled(context) }.toSet(),
                 limits = store.limitsMin(),
+                status = TargetApp.entries.associateWith { Gate.view(context, it).status },
+                level = store.level(),
+                serviceOn = watcherOn(context),
             )
         }
     }
@@ -108,8 +126,22 @@ fun HomeScreen(refresh: Int, modifier: Modifier = Modifier) {
                 !d.access -> AccessCard { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
                 else -> {
                     TodayCard(d.today.values.sum())
+                    if (!d.serviceOn) BlockerCard { context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+                    notice?.let { Text(stringResource(it), color = colors.error, style = MaterialTheme.typography.bodyMedium) }
                     TargetApp.entries.forEach { app ->
-                        AppRow(app, d.today[app] ?: 0L, d.limits[app] ?: 0, app in d.installed) { editing = app }
+                        AppRow(
+                            app, d.today[app] ?: 0L, d.limits[app] ?: 0, app in d.installed, d.status[app] ?: BlockStatus.Open,
+                            onBlockNow = { Gate.endBreak(context, app); reload++ },
+                        ) { editing = app }
+                    }
+                    LevelCard(d.level) { level ->
+                        if (level.ordinal < d.level.ordinal && d.active) {
+                            notice = R.string.notice_no_loosen
+                        } else {
+                            store.setLevel(level)
+                            notice = null
+                            reload++
+                        }
                     }
                     WeekCard(d.week)
                 }
@@ -121,10 +153,17 @@ fun HomeScreen(refresh: Int, modifier: Modifier = Modifier) {
     }
 
     editing?.let { app ->
-        LimitDialog(app, data?.limits?.get(app) ?: 0, onDismiss = { editing = null }) { minutes ->
-            store.setLimitMin(app, minutes)
+        val current = data?.limits?.get(app) ?: 0
+        LimitDialog(app, current, onDismiss = { editing = null }) { minutes ->
+            val weakens = current > 0 && (minutes == 0 || minutes > current)
             editing = null
-            reload++
+            if (weakens && data?.active == true) {
+                notice = R.string.notice_no_loosen
+            } else {
+                store.setLimitMin(app, minutes)
+                notice = null
+                reload++
+            }
         }
     }
 }
@@ -179,7 +218,7 @@ private fun TodayCard(totalMs: Long) {
 }
 
 @Composable
-private fun AppRow(app: TargetApp, ms: Long, limitMin: Int, installed: Boolean, onEdit: () -> Unit) {
+private fun AppRow(app: TargetApp, ms: Long, limitMin: Int, installed: Boolean, status: BlockStatus, onBlockNow: () -> Unit, onEdit: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val over = limitMin > 0 && ms >= limitMin * 60_000L
     Card(Modifier.fillMaxWidth().clickable(onClick = onEdit)) {
@@ -203,6 +242,16 @@ private fun AppRow(app: TargetApp, ms: Long, limitMin: Int, installed: Boolean, 
             Row {
                 Text(note, style = MaterialTheme.typography.bodySmall, color = if (over) colors.error else colors.onSurfaceVariant, modifier = Modifier.weight(1f))
                 if (!installed) Text(stringResource(R.string.not_installed), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            }
+            val clock = DateFormat.getTimeInstance(DateFormat.SHORT, LocalConfiguration.current.locales[0])
+            when (status) {
+                is BlockStatus.OnBreak -> Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.status_break, clock.format(Date(status.until))), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                    TextButton(onClick = onBlockNow) { Text(stringResource(R.string.block_now)) }
+                }
+                is BlockStatus.Locked -> Text(stringResource(R.string.status_locked, clock.format(Date(status.until))), style = MaterialTheme.typography.bodySmall, color = colors.error)
+                is BlockStatus.Blocked -> Text(stringResource(R.string.status_blocked), style = MaterialTheme.typography.bodySmall, color = colors.error)
+                BlockStatus.Open -> Unit
             }
         }
     }
@@ -263,4 +312,55 @@ private fun LimitDialog(app: TargetApp, current: Int, onDismiss: () -> Unit, onP
         confirmButton = { TextButton(onClick = { onPick(choice) }) { Text(stringResource(R.string.save)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
+}
+
+/** Whether the user turned on Reelity's accessibility service (Settings > Accessibility). */
+private fun watcherOn(context: Context): Boolean {
+    val enabled = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
+    val mine = ComponentName(context, AppWatchService::class.java)
+    return enabled.split(':').any { ComponentName.unflattenFromString(it) == mine }
+}
+
+@Composable
+private fun BlockerCard(onOpen: () -> Unit) {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+        Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.blocker_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.blocker_body), style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.blocker_hint), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            Button(onClick = onOpen) { Text(stringResource(R.string.access_button)) }
+        }
+    }
+}
+
+@Composable
+private fun LevelCard(level: BlockLevel, onPick: (BlockLevel) -> Unit) {
+    val names = mapOf(
+        BlockLevel.GENTLE to R.string.level_gentle,
+        BlockLevel.BALANCED to R.string.level_balanced,
+        BlockLevel.STRICT to R.string.level_strict,
+    )
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp).selectableGroup()) {
+            Text(stringResource(R.string.level_title), style = MaterialTheme.typography.titleMedium)
+            BlockLevel.entries.forEach { l ->
+                val r = l.rules
+                Row(
+                    Modifier.fillMaxWidth().selectable(selected = l == level, onClick = { onPick(l) }, role = Role.RadioButton).padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = l == level, onClick = null)
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text(stringResource(names.getValue(l)), fontWeight = FontWeight.SemiBold)
+                        Text(
+                            stringResource(R.string.level_rules, r.waitSec, r.strikes, r.strikeWindowMin / 60, r.lockHours),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+            }
+        }
+    }
 }

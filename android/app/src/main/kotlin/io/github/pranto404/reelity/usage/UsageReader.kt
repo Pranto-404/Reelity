@@ -58,6 +58,19 @@ object UsageReader {
         return sumByApp(sessions, from, to)
     }
 
+    /** The package that most recently came to the front (any app), or null when unknown. Used to re-check later. */
+    fun lastResumedPackage(context: Context, now: Long = System.currentTimeMillis()): String? {
+        val usm = context.getSystemService(UsageStatsManager::class.java) ?: return null
+        val events = usm.queryEvents(now - 30 * 60 * 1000L, now) ?: return null
+        var last: String? = null
+        val e = UsageEvents.Event()
+        while (events.hasNextEvent()) {
+            events.getNextEvent(e)
+            if (e.eventType == RESUMED) last = e.packageName
+        }
+        return last
+    }
+
     /** Today's time per app, from local midnight until now. */
     fun today(context: Context, now: Long = System.currentTimeMillis()): Map<TargetApp, Long> =
         foregroundMs(context, startOfDay(LocalDate.now()), now)

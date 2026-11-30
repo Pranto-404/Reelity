@@ -2,7 +2,7 @@
 <resources>
     <string name="welcome_tagline">আপনার স্ক্রল জানুন। নিয়ন্ত্রণ রাখুন নিজের হাতে।</string>
     <string name="welcome_privacy">অ্যাকাউন্ট লাগে না। ইন্টারনেট লাগে না। সব তথ্য এই ফোনেই থাকে।</string>
-    <string name="home_next">পরের সংস্করণে: লিমিট শেষ হলে একটা শান্ত ব্লক স্ক্রিন।</string>
+    <string name="home_next">পরের ধাপ: আসল ফোনে টেস্টের পর প্রতিটা অ্যাপের ভেতরে আলাদা আলাদা রিল গোনা।</string>
     <string name="home_today_title">আজ রিল অ্যাপে</string>
     <string name="access_title">ইউসেজ অ্যাক্সেস চালু করুন</string>
     <string name="access_body">YouTube, Instagram, TikTok আর Facebook কতক্ষণ খোলা ছিল, Reelity তা অ্যান্ড্রয়েডের নিজের ব্যবহারের হিসাব থেকে পড়ে। সংখ্যাগুলো এই ফোনেই থাকে: Reelity-র ইন্টারনেট পারমিশনই নেই।</string>
@@ -20,4 +20,32 @@
     <string name="week_unit">চারটা অ্যাপে প্রতিদিন কত মিনিট।</string>
     <string name="save">সেভ করুন</string>
     <string name="cancel">বাতিল</string>
+    <string name="watch_service_label">Reelity ব্লকার</string>
+    <string name="watch_service_description">YouTube, Instagram, TikTok বা Facebook দৈনিক লিমিট পার হলে Reelity-কে ব্লক স্ক্রিন দেখাতে দেয়। এটা শুধু জানে এই অ্যাপগুলোর কোনটা সামনে এলো। স্ক্রিনে কী আছে দেখতে, লেখা পড়তে বা কিছু চাপতে পারে না, আর কিছুই ফোনের বাইরে যায় না।</string>
+    <string name="blocker_title">ব্লকার চালু করুন</string>
+    <string name="blocker_body">লিমিট শেষ হলে ব্লক স্ক্রিন দেখাতে Reelity-র অ্যাক্সেসিবিলিটি সার্ভিস লাগে। এটা শুধু জানে কোন রিল অ্যাপ খোলা, স্ক্রিনে কী আছে তা কখনো না।</string>
+    <string name="blocker_hint">Accessibility খুলুন, Reelity ব্লকার-এ ট্যাপ করুন (Installed apps বা Downloaded apps-এর ভেতরে থাকতে পারে) আর চালু করুন।</string>
+    <string name="level_title">কড়াকড়ির লেভেল</string>
+    <string name="level_gentle">কম কড়া</string>
+    <string name="level_balanced">কড়া (ডিফল্ট)</string>
+    <string name="level_strict">পুরো কড়া</string>
+    <string name="level_rules">অপেক্ষা %1$d সেকেন্ড · %3$d ঘণ্টায় %2$dটা আনব্লক · তারপর %4$d ঘণ্টা লক</string>
+    <string name="notice_no_loosen">এখন না: কিছু ব্লক, লক বা বিরতিতে আছে। শেষ হলে তবেই ঢিলে করা যাবে।</string>
+    <string name="status_break">%1$s পর্যন্ত বিরতি</string>
+    <string name="status_locked">%1$s পর্যন্ত লক</string>
+    <string name="status_blocked">ব্লক: দৈনিক লিমিট শেষ</string>
+    <string name="block_now">এখনই ব্লক</string>
+    <string name="block_title">%1$s-এর সময় শেষ</string>
+    <string name="block_locked_title">%1$s লক করা</string>
+    <string name="block_locked_body">অনেকবার আনব্লক হয়েছে। আবার খুলবে %1$s-এ।</string>
+    <string name="block_used">আজ আপনার %2$d মিনিটের মধ্যে %1$d মিনিট ব্যবহার হয়েছে।</string>
+    <string name="block_leave">%1$s ছেড়ে যান</string>
+    <string name="block_strict">পুরো কড়া: দৈনিক লিমিট আনব্লক করা যায় না। মাঝরাতে আবার শুরু হয়।</string>
+    <string name="block_strikes">%3$d ঘণ্টায় %2$dটার মধ্যে %1$dটা আনব্লক বাকি। তারপর অ্যাপ %4$d ঘণ্টার জন্য লক।</string>
+    <string name="block_continue">আমাকে চালিয়ে যেতে হবে</string>
+    <string name="block_wait">একটু শ্বাস নিন। %1$d সেকেন্ড</string>
+    <string name="block_type">চালিয়ে যেতে এই বাক্যটা লিখুন:</string>
+    <string name="block_unlock">%1$d মিনিটের জন্য আনব্লক</string>
+    <string name="block_refused">এখন আনব্লক করা সম্ভব না।</string>
+    <string name="block_privacy">Reelity শুধু দেখে কোন অ্যাপ খোলা। কিছুই ফোনের বাইরে যায় না।</string>
 </resources>
