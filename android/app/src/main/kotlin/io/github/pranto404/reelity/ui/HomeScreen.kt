@@ -315,7 +315,6 @@ private fun LimitDialog(app: TargetApp, current: Int, onDismiss: () -> Unit, onP
 
 /** Whether "Display over other apps" is allowed, which the limit watcher needs to open the block screen. */
 private fun watcherOn(context: Context): Boolean = Settings.canDrawOverlays(context)
-}
 
 @Composable
 private fun BlockerCard(onOpen: () -> Unit) {
