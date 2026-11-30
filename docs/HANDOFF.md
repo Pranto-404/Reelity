@@ -11,11 +11,14 @@
 >    captures from that phone. Google Play later ($25 account, 12 testers x 14 days).
 > Each step = one small PR; update this block after each.
 >
-> **Status 2026-11-30:** step 1 DONE: site live at https://reelity-app.vercel.app (PR 16; "reelity.vercel.app" was taken;
-> Vercel SSO protects previews only). Step 3A in PR 17: Usage-access time per app, per-app daily limits
-> (`settings.json` `android.appLimitsMin`), 7-day bars, home screen replaces the welcome screen. Next = 3B: release
-> accessibility service watching only window changes of the 8 target packages + BlockActivity when a limit is reached
-> (levels/strikes from `:core`), then 3C: signed release APK on GitHub Releases + site download button.
+> **Status 2026-11-30 (evening):** ALL THREE STEPS SHIPPED. Site live at https://reelity-app.vercel.app (animated demo, gates,
+> levels, try-it demo, APK download, phone install guide). Android **0.2.0 beta** published as GitHub pre-release
+> `android-v0.2.0` (signed APK, 1.1 MB): time per app (Usage access), per-app limits, whole-app block screen with levels,
+> strikes and lockout (AppWatchService: window changes of 8 packages only, no screen content). Release key: D:Reelity-keys
+> (owner must back it up) + secrets ANDROID_KEYSTORE_B64/PASSWORD. `android-e2e.yml` passes on an emulator with the test-only
+> `:fakereels` (uiautomator cannot read BlockActivity there, so the test uses taps, keys and saved state). New release:
+> bump VERSION_NAME/CODE, merge, tag `android-vX.Y.Z`, then update the APK link in site/index.html + site/install.html.
+> Next: owner tests 0.2.0 on a personal phone; then reel-only counting from Detection-lab captures; Play later.
 
 > **Latest (2026-11-15):** M1 detection spike merged (PR 13): debug-only accessibility service + Detection lab + disclosure screen. Owner phone: Nothing Phone (3a), Android 17 (issue 9). The debug APK was downloaded to D:eel appphone-testeelity-test.apk (git-ignored) and sent to the owner. Waiting for: the owner installs it, labels reel / not-reel screens in each app, exports the captures and sends the JSON file; then write the real Detector rules in :core from those captures (M1 done), then M2. Repo was renamed to github.com/Pranto-404/Reelity (origin updated). Release AAB is about 2.1 MB.
 >
