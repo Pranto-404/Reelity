@@ -21,7 +21,10 @@ shot() {
       fi
       echo "uiautomator ($1 $mode): $msg"
     done
-    adb shell dumpsys activity activities | grep -m2 -E "ResumedActivity" || true
+    adb shell dumpsys activity activities | grep -m1 -E "ResumedActivity" || true
+    adb shell dumpsys window | grep -m2 -E "mCurrentFocus|mFocusedApp" || true
+    # A tap on the empty top of the screen gives the front window focus if it has none.
+    adb shell input tap 160 40
     sleep 2
   done
   echo "FAIL: could not read the screen for $1"
