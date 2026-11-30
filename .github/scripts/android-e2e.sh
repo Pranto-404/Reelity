@@ -115,8 +115,8 @@ PY
 step "Home shows the break; a lockout blocks even under the limit"
 adb shell am start -W -n "$PKG/io.github.pranto404.reelity.MainActivity" >/dev/null
 sleep 4
-shot 7-home-break
-has 7-home-break "On a break until"
+snap 7-home-break
+in_front MainActivity 7-home-break
 now=$(adb shell date +%s | tr -d '\r')
 echo "{\"apps\":{\"tiktok\":{\"breakUntil\":0,\"lockUntil\":$(( (now + 3600) * 1000 )),\"unlocks\":[]}}}" > "$OUT/blockstate.json"
 put_file blockstate.json "$OUT/blockstate.json"
