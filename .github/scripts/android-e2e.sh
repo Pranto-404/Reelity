@@ -61,6 +61,7 @@ step "LITE build: install Reelity Lite (debug) and the fake reel app"
 adb install -r android/app/build/outputs/apk/lite/debug/app-lite-debug.apk
 adb install -r android/fakereels/build/outputs/apk/debug/fakereels-debug.apk
 adb shell appops set "$PKG" GET_USAGE_STATS allow
+adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
 
 step "Home screen sees usage access and asks for the blocker"
 adb shell am start -W -n "$PKG/io.github.pranto404.reelity.MainActivity" >/dev/null
