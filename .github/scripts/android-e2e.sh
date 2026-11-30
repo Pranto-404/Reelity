@@ -13,10 +13,15 @@ shot() {
   adb exec-out screencap -p > "$OUT/$1.png"
   for _ in 1 2 3 4 5 6; do
     adb shell rm -f /sdcard/ui.xml
-    if adb shell uiautomator dump /sdcard/ui.xml 2>&1 | grep -q "dumped to"; then
-      adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null
-      return 0
-    fi
+    for mode in "" "--compressed"; do
+      msg=$(adb shell uiautomator dump $mode /sdcard/ui.xml 2>&1 || true)
+      if echo "$msg" | grep -q "dumped to"; then
+        adb pull /sdcard/ui.xml "$OUT/$1.xml" >/dev/null
+        return 0
+      fi
+      echo "uiautomator ($1 $mode): $msg"
+    done
+    adb shell dumpsys activity activities | grep -m2 -E "ResumedActivity" || true
     sleep 2
   done
   echo "FAIL: could not read the screen for $1"
