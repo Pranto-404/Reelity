@@ -3,8 +3,6 @@
     <string name="app_name" translatable="false">Reelity</string>
     <string name="welcome_tagline">Know your scroll. Stay in control.</string>
     <string name="welcome_privacy">No account. No internet. Everything stays on this phone.</string>
-    <string name="home_next">Next: counting single reels inside each app, after tests on a real phone.</string>
-    <string name="home_today_title">Today on reel apps</string>
     <string name="access_title">Turn on usage access</string>
     <string name="access_body">Reelity reads how long YouTube, Instagram, TikTok and Facebook were open, from Android\'s own usage history. The numbers stay on this phone: Reelity has no internet permission.</string>
     <string name="access_hint">In the list, tap Reelity and allow it, then come back.</string>
@@ -15,18 +13,15 @@
     <string name="limit_value">Daily limit: %1$d min</string>
     <string name="limit_over">Over your %1$d min limit</string>
     <string name="limit_dialog_title">Daily limit for %1$s</string>
-    <string name="limit_dialog_note">The block screen for limits arrives in the next build. For now, the bar turns red.</string>
+    <string name="limit_dialog_note">When you reach the limit, the block screen appears, unless the level is No restriction.</string>
     <string name="not_installed">Not installed</string>
     <string name="week_title">Last 7 days</string>
     <string name="week_unit">Minutes per day on all four apps.</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
-    <string name="blocker_title">Allow the block screen</string>
-    <string name="blocker_body">To show the block screen when you reach a limit, Reelity needs "Display over other apps". It only opens its own block screen; it cannot see or change what other apps show.</string>
-    <string name="blocker_hint">Turn on Reelity in the list that opens, then come back.</string>
     <string name="level_title">Restriction level</string>
     <string name="level_gentle">Less restriction</string>
-    <string name="level_balanced">Restricted (default)</string>
+    <string name="level_balanced">Restricted</string>
     <string name="level_strict">Full restriction</string>
     <string name="level_rules">Wait %1$d s · %2$d unblocks in %3$d h · then locked %4$d h</string>
     <string name="notice_no_loosen">Not now: something is blocked, locked or on a break. Loosening waits until it is over.</string>
@@ -34,11 +29,9 @@
     <string name="status_locked">Locked until %1$s</string>
     <string name="status_blocked">Blocked: daily limit reached</string>
     <string name="block_now">Block now</string>
-    <string name="block_title">Time is up on %1$s</string>
     <string name="block_locked_title">%1$s is locked</string>
     <string name="block_locked_body">Too many unblocks. It opens again at %1$s.</string>
     <string name="block_used">You used %1$d of your %2$d minutes today.</string>
-    <string name="block_leave">Leave %1$s</string>
     <string name="block_strict">Full restriction: a daily limit cannot be unblocked. It resets at midnight.</string>
     <string name="block_strikes">%1$d of %2$d unblocks left within %3$d h. After that, the app locks for %4$d h.</string>
     <string name="block_continue">I need to continue</string>
@@ -50,4 +43,7 @@
     <string name="watch_channel">Limit watcher</string>
     <string name="watch_title">Reelity is keeping your limits</string>
     <string name="watch_text">Counts time on reel apps on this phone only.</string>
+    <string name="level_none">No restriction</string>
+    <string name="level_none_rules">Counts only. Nothing is blocked; limits just show.</string>
+    <string name="reels_today">%1$d reels</string>
 </resources>

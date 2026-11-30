@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reel_service_label">Reelity reel blocker</string>
+    <string name="reel_service_description">Lets Reelity count and block only the Reels and Shorts screens of YouTube, Instagram and TikTok. It looks only at the names and positions of screen parts in these apps, never at words, and it can press Back to take you out of a reel. Nothing leaves your phone.</string>
+    <string name="block_title">Time is up on %1$s reels</string>
+    <string name="block_leave">Leave %1$s reels</string>
+    <string name="blocker_title">Turn on the reel blocker</string>
+    <string name="blocker_body">To count reels and block only the Reels and Shorts screens, Reelity needs its accessibility service. The rest of each app stays usable. It never reads words on the screen.</string>
+    <string name="blocker_hint">Open Accessibility, tap Reelity reel blocker (it may be under Installed or Downloaded apps) and turn it on. If it is greyed out: Settings > Apps > Reelity > ⋮ > Allow restricted settings.</string>
+    <string name="home_today_title">Today on reels</string>
+    <string name="home_next">Facebook reels: coming after tests on real phones. YouTube Shorts, Instagram Reels and TikTok work now.</string>
+</resources>

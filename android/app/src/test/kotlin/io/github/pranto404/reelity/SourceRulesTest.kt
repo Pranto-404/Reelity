@@ -11,7 +11,7 @@ import org.junit.Test
  * - no networking code anywhere (the app also has no INTERNET permission).
  */
 class SourceRulesTest {
-    private val sourceRoots = listOf("src/main/kotlin", "src/debug/kotlin", "src/release/kotlin").map(::File)
+    private val sourceRoots = listOf("src/main/kotlin", "src/debug/kotlin", "src/release/kotlin", "src/reels/kotlin", "src/lite/kotlin").map(::File)
 
     private val bannedInA11y = listOf(
         Regex("""\.text\b"""),

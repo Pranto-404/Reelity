@@ -8,7 +8,7 @@ import io.github.pranto404.reelity.core.BlockRules
 import io.github.pranto404.reelity.core.BlockStatus
 import io.github.pranto404.reelity.store.BlockStore
 import io.github.pranto404.reelity.store.SettingsStore
-import io.github.pranto404.reelity.usage.UsageReader
+import io.github.pranto404.reelity.Mode
 
 /** Everything the block screen and the service need to know about one app right now. */
 data class GateView(
@@ -18,6 +18,8 @@ data class GateView(
     val usedMs: Long,
     val limitMin: Int,
     val state: AppBlockState,
+    /** False on "No restriction": the limit only shows; nothing is blocked. */
+    val blocking: Boolean,
 )
 
 /** Joins settings, usage and block state into one decision (the role of the extension's background worker). */
@@ -26,17 +28,18 @@ object Gate {
         val settings = SettingsStore(context)
         val level = settings.level()
         val limit = settings.limitsMin()[app] ?: 0
-        val used = if (limit > 0 && UsageReader.hasAccess(context)) UsageReader.today(context, now)[app] ?: 0L else 0L
+        val blocking = settings.blockingOn()
+        val used = Mode.usedMsToday(context, app, now)
         val state = BlockRules.normalize(BlockStore(context).get(app), level.rules, now)
-        val over = limit > 0 && used >= limit * BlockRules.MINUTE
-        return GateView(app, BlockRules.status(state, over, level.rules, now), level, used, limit, state)
+        val over = blocking && limit > 0 && used >= limit * BlockRules.MINUTE
+        return GateView(app, BlockRules.status(state, over, level.rules, now), level, used, limit, state, blocking)
     }
 
     /** Milliseconds until this app's status may change on its own (limit reached, break or lockout ends); null = never. */
     fun msUntilChange(v: GateView, now: Long = System.currentTimeMillis()): Long? = when (val s = v.status) {
         is BlockStatus.OnBreak -> s.until - now
         is BlockStatus.Locked -> s.until - now
-        is BlockStatus.Open -> if (v.limitMin > 0) v.limitMin * BlockRules.MINUTE - v.usedMs else null
+        is BlockStatus.Open -> if (v.blocking && v.limitMin > 0) v.limitMin * BlockRules.MINUTE - v.usedMs else null
         is BlockStatus.Blocked -> null
     }?.coerceAtLeast(1_000L)
 
@@ -45,6 +48,7 @@ object Gate {
     /** Runs an unblock for [app]; returns false when it is not allowed (locked, Full restriction). */
     fun unlock(context: Context, app: TargetApp, now: Long = System.currentTimeMillis()): Boolean {
         val v = view(context, app, now)
+        if (v.status !is BlockStatus.Blocked) return false // nothing to unblock (midnight passed, limit raised, lockout)
         val next = BlockRules.unlock(v.state, v.level.rules, now) ?: return false
         BlockStore(context).put(app, next)
         return true

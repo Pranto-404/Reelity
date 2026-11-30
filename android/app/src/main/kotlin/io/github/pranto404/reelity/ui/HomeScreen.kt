@@ -1,6 +1,5 @@
 package io.github.pranto404.reelity.ui
 
-import android.net.Uri
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
@@ -54,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.pranto404.reelity.DebugMenu
+import io.github.pranto404.reelity.Mode
 import io.github.pranto404.reelity.R
 import io.github.pranto404.reelity.apps.TargetApp
 import io.github.pranto404.reelity.block.Gate
@@ -78,6 +78,8 @@ private data class HomeData(
     val status: Map<TargetApp, BlockStatus> = emptyMap(),
     val level: BlockLevel = BlockLevel.DEFAULT,
     val serviceOn: Boolean = false,
+    val blocking: Boolean = false,
+    val reels: Map<TargetApp, Int> = emptyMap(),
 ) {
     /** Something is blocked, locked or on a break: settings may not be loosened now. */
     val active: Boolean get() = status.values.any { it !is BlockStatus.Open }
@@ -98,16 +100,18 @@ fun HomeScreen(refresh: Int, modifier: Modifier = Modifier) {
 
     LaunchedEffect(refresh, reload) {
         data = withContext(Dispatchers.Default) {
-            val access = UsageReader.hasAccess(context)
+            val access = !Mode.NEEDS_USAGE_ACCESS || UsageReader.hasAccess(context)
             HomeData(
                 access = access,
-                today = if (access) UsageReader.today(context) else emptyMap(),
-                week = if (access) UsageReader.lastDays(context) else emptyList(),
+                today = TargetApp.entries.associateWith { Mode.usedMsToday(context, it) },
+                week = Mode.lastDays(context),
+                reels = TargetApp.entries.associateWith { Mode.reelsToday(context, it) },
+                blocking = store.blockingOn(),
                 installed = TargetApp.entries.filter { it.isInstalled(context) }.toSet(),
                 limits = store.limitsMin(),
                 status = TargetApp.entries.associateWith { Gate.view(context, it).status },
                 level = store.level(),
-                serviceOn = watcherOn(context),
+                serviceOn = Mode.blockerOn(context),
             )
         }
     }
@@ -124,20 +128,30 @@ fun HomeScreen(refresh: Int, modifier: Modifier = Modifier) {
                 d == null -> Unit
                 !d.access -> AccessCard { context.startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
                 else -> {
-                    TodayCard(d.today.values.sum())
-                    if (!d.serviceOn) BlockerCard { context.startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + context.packageName))) }
+                    TodayCard(d.today.values.sum(), if (Mode.REELS) d.reels.values.sum() else null)
+                    if (!d.serviceOn) BlockerCard { context.startActivity(Mode.blockerSettings(context)) }
                     notice?.let { Text(stringResource(it), color = colors.error, style = MaterialTheme.typography.bodyMedium) }
                     TargetApp.entries.forEach { app ->
                         AppRow(
                             app, d.today[app] ?: 0L, d.limits[app] ?: 0, app in d.installed, d.status[app] ?: BlockStatus.Open,
+                            reels = if (Mode.REELS) d.reels[app] ?: 0 else null,
                             onBlockNow = { Gate.endBreak(context, app); reload++ },
                         ) { editing = app }
                     }
-                    LevelCard(d.level) { level ->
-                        if (level.ordinal < d.level.ordinal && d.active) {
+                    LevelCard(if (d.blocking) d.level else null) { level ->
+                        // null = No restriction (count only). Moving to a weaker setting waits while anything is active.
+                        val weaker = when {
+                            level == null -> d.blocking
+                            !d.blocking -> false
+                            else -> level.ordinal < d.level.ordinal
+                        }
+                        if (weaker && d.active) {
                             notice = R.string.notice_no_loosen
                         } else {
-                            store.setLevel(level)
+                            if (level == null) store.setBlocking(false) else {
+                                store.setLevel(level)
+                                store.setBlocking(true)
+                            }
                             notice = null
                             reload++
                         }
@@ -207,23 +221,34 @@ private fun duration(ms: Long): String {
 }
 
 @Composable
-private fun TodayCard(totalMs: Long) {
+private fun TodayCard(totalMs: Long, reels: Int?) {
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
         Column(Modifier.fillMaxWidth().padding(20.dp)) {
             Text(stringResource(R.string.home_today_title), style = MaterialTheme.typography.titleMedium)
             Text(duration(totalMs), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold)
+            if (reels != null) Text(stringResource(R.string.reels_today, reels), style = MaterialTheme.typography.titleMedium)
         }
     }
 }
 
 @Composable
-private fun AppRow(app: TargetApp, ms: Long, limitMin: Int, installed: Boolean, status: BlockStatus, onBlockNow: () -> Unit, onEdit: () -> Unit) {
+private fun AppRow(
+    app: TargetApp,
+    ms: Long,
+    limitMin: Int,
+    installed: Boolean,
+    status: BlockStatus,
+    reels: Int?,
+    onBlockNow: () -> Unit,
+    onEdit: () -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
     val over = limitMin > 0 && ms >= limitMin * 60_000L
     Card(Modifier.fillMaxWidth().clickable(onClick = onEdit)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(app.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                if (reels != null) Text(stringResource(R.string.reels_today, reels) + " · ", style = MaterialTheme.typography.bodyMedium)
                 Text(duration(ms), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
             }
             if (limitMin > 0) {
@@ -313,8 +338,6 @@ private fun LimitDialog(app: TargetApp, current: Int, onDismiss: () -> Unit, onP
     )
 }
 
-/** Whether "Display over other apps" is allowed, which the limit watcher needs to open the block screen. */
-private fun watcherOn(context: Context): Boolean = Settings.canDrawOverlays(context)
 
 @Composable
 private fun BlockerCard(onOpen: () -> Unit) {
@@ -329,7 +352,7 @@ private fun BlockerCard(onOpen: () -> Unit) {
 }
 
 @Composable
-private fun LevelCard(level: BlockLevel, onPick: (BlockLevel) -> Unit) {
+private fun LevelCard(level: BlockLevel?, onPick: (BlockLevel?) -> Unit) {
     val names = mapOf(
         BlockLevel.GENTLE to R.string.level_gentle,
         BlockLevel.BALANCED to R.string.level_balanced,
@@ -338,6 +361,17 @@ private fun LevelCard(level: BlockLevel, onPick: (BlockLevel) -> Unit) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp).selectableGroup()) {
             Text(stringResource(R.string.level_title), style = MaterialTheme.typography.titleMedium)
+            Row(
+                Modifier.fillMaxWidth().selectable(selected = level == null, onClick = { onPick(null) }, role = Role.RadioButton).padding(vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = level == null, onClick = null)
+                Spacer(Modifier.width(12.dp))
+                Column {
+                    Text(stringResource(R.string.level_none), fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.level_none_rules), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
             BlockLevel.entries.forEach { l ->
                 val r = l.rules
                 Row(

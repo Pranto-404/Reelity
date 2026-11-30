@@ -51,16 +51,19 @@ jobs:
         env:
           RELEASE_KEYSTORE: ${{ runner.temp }}/release.p12
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-        run: ./gradlew --stacktrace :core:test :app:testDebugUnitTest :app:privacyCheck :app:assembleRelease
+        run: ./gradlew --stacktrace :core:test :app:testReelsDebugUnitTest :app:testLiteDebugUnitTest :app:privacyCheck :app:assembleReelsRelease :app:assembleLiteRelease
 
-      - name: Verify the signature and name the file
+      - name: Verify the signatures and name the files
         run: |
-          apk=app/build/outputs/apk/release/app-release.apk
           signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
-          "$signer" verify --print-certs "$apk" | tee "$RUNNER_TEMP/certs.txt"
-          grep -q "CN=Reelity" "$RUNNER_TEMP/certs.txt"
-          cp "$apk" "$RUNNER_TEMP/reelity-$VERSION.apk"
-          (cd "$RUNNER_TEMP" && sha256sum "reelity-$VERSION.apk" > "reelity-$VERSION.apk.sha256")
+          for flavor in reels lite; do
+            if [ "$flavor" = reels ]; then name="reelity-$VERSION.apk"; else name="reelity-lite-$VERSION.apk"; fi
+            apk="app/build/outputs/apk/$flavor/release/app-$flavor-release.apk"
+            "$signer" verify --print-certs "$apk" | tee "$RUNNER_TEMP/certs-$flavor.txt"
+            grep -q "CN=Reelity" "$RUNNER_TEMP/certs-$flavor.txt"
+            cp "$apk" "$RUNNER_TEMP/$name"
+            (cd "$RUNNER_TEMP" && sha256sum "$name" > "$name.sha256")
+          done
           rm -f "$RUNNER_TEMP/release.p12"
 
       - name: Publish the pre-release
@@ -69,10 +72,14 @@ jobs:
         run: |
           notes="$RUNNER_TEMP/notes.md"
           {
-            echo "Beta of Reelity for Android $VERSION: time per app, daily limits and a calm block screen for"
-            echo "YouTube, Instagram, TikTok and Facebook. No internet permission. Install guide: https://reelity-app.vercel.app/install#android"
+            echo "Beta of Reelity for Android $VERSION. reelity-$VERSION.apk counts and blocks only the Reels/Shorts screens (needs Accessibility)."
+            echo "reelity-lite-$VERSION.apk limits whole apps without Accessibility, for phones that block the first. No internet permission. Install guide: https://reelity-app.vercel.app/install#android"
             echo
-            echo "SHA-256: \`$(cut -d' ' -f1 "$RUNNER_TEMP/reelity-$VERSION.apk.sha256")\`"
+            echo "SHA-256:"
+            echo '```'
+            cat "$RUNNER_TEMP"/*.sha256
+            echo '```'
           } > "$notes"
           gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/reelity-$VERSION.apk" "$RUNNER_TEMP/reelity-$VERSION.apk.sha256" \
+            "$RUNNER_TEMP/reelity-lite-$VERSION.apk" "$RUNNER_TEMP/reelity-lite-$VERSION.apk.sha256" \
             --prerelease --title "Reelity for Android $VERSION (beta)" --notes-file "$notes"

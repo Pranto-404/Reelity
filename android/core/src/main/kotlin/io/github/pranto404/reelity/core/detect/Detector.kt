@@ -61,8 +61,9 @@ class IdCoverageDetector(
         val STARTING_HYPOTHESES: Map<Platform, Set<String>> = mapOf(
             Platform.YOUTUBE to setOf("reel_recycler", "reel_player_page_container", "reel_watch_player"),
             Platform.INSTAGRAM to setOf("clips_viewer_view_pager", "clips_video_container"),
-            Platform.TIKTOK to emptySet(), // unknown until the first captures
-            Platform.FACEBOOK to emptySet(),
+            // TikTok: the For You / Following video pager (ids seen in open-source blockers; to confirm on phones).
+            Platform.TIKTOK to setOf("view_pager_layout_wrapper", "feed_view_pager"),
+            Platform.FACEBOOK to emptySet(), // Facebook draws reels without view ids: needs phone captures first
         )
     }
 }

@@ -22,7 +22,7 @@ class StringsTest {
 
     @Test
     fun banglaHasEveryTranslatableString() {
-        for (sourceSet in listOf("main", "debug")) {
+        for (sourceSet in listOf("main", "debug", "reels", "lite")) {
             assertEquals(
                 "strings of src/$sourceSet",
                 translatableNames("src/$sourceSet/res/values/strings.xml"),

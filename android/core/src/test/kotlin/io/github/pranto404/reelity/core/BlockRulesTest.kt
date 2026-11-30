@@ -41,6 +41,7 @@ class BlockRulesTest {
         }
         val third = t0 + 20 * MINUTE
         assertEquals(third + 5 * MINUTE + 6 * HOUR, s.lockUntil)
+        assertEquals("strikes start clean after a lockout", emptyList<Long>(), s.unlocks)
         assertEquals(BlockStatus.OnBreak(third + 5 * MINUTE), BlockRules.status(s, true, restricted, third + MINUTE))
         assertEquals(BlockStatus.Locked(s.lockUntil), BlockRules.status(s, false, restricted, third + HOUR))
         assertNull("no unblocking during a lockout", BlockRules.unlock(s, restricted, third + HOUR))
