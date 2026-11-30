@@ -3,9 +3,10 @@
 The Android version of Reelity: count reels in YouTube, Instagram, TikTok and Facebook, and block them when you want
 your time back. Same privacy promise as the extension: no account, no analytics, **no internet permission**.
 
-**Status: M1 detection spike.** The release build opens one welcome screen. The **debug** build adds a test
-accessibility service and a "Detection lab" to record how reel screens look (see below). Counting and blocking arrive
-in milestones M2 to M4 (see the [roadmap](../docs/android/ROADMAP.md) and the
+**Status: whole-app step A.** The app shows today's time on YouTube, Instagram, TikTok and Facebook (read from
+Usage access, nothing stored), a daily limit per app and the last 7 days. The **debug** build also has a test
+accessibility service and a "Detection lab" to record how reel screens look (see below). Next: the block screen when
+a limit is reached; reel-only counting after phone captures (see the [roadmap](../docs/android/ROADMAP.md) and the
 [architecture](../docs/android/ARCHITECTURE.md)).
 
 ## Layout

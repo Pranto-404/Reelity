@@ -83,7 +83,7 @@ dependencies {
 }
 
 // Privacy check (ARCHITECTURE section 11): reads the merged manifest of each build type and fails the build if the
-// app asks for any permission, allows backups, or exports anything but the launcher activity and an accessibility
+// app asks for any permission except usage access, allows backups, or exports anything but the launcher activity and an accessibility
 // service that only the system can bind. android:permission on a component is a protection, not a permission request.
 abstract class PrivacyCheck : DefaultTask() {
     @get:InputFile
@@ -113,7 +113,11 @@ abstract class PrivacyCheck : DefaultTask() {
 
         // The only permission allowed is the signature-level one AndroidX core declares for its own receivers
         // (ARCHITECTURE section 3). Users never see it; nothing outside the app can hold it.
-        val allowedPermissions = setOf("${applicationId.get()}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+        // Usage access (PACKAGE_USAGE_STATS) is granted by the user in Settings and only reads app open times.
+        val allowedPermissions = setOf(
+            "${applicationId.get()}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            "android.permission.PACKAGE_USAGE_STATS",
+        )
         val permissionTags =
             listOf("uses-permission", "uses-permission-sdk-23", "permission", "permission-group", "permission-tree")
         for (tag in permissionTags) {
