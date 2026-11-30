@@ -42,6 +42,30 @@
             </intent-filter>
         </activity>
 
+        <!-- The block screen: its own task, out of Recents, never reachable from other apps. -->
+        <activity
+            android:name=".block.BlockActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Reelity" />
+
+        <!-- Whole-app watcher. Exported only because the system binds it; BIND_ACCESSIBILITY_SERVICE means only the
+             system can. It hears only window changes of the 8 target apps and reads their package name. -->
+        <service
+            android:name=".a11y.AppWatchService"
+            android:exported="true"
+            android:label="@string/watch_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/app_watch_service" />
+        </service>
+
         <!-- Exported receiver from profileinstaller (via activity) that only adb and benchmark tools use.
              Baseline profiles are still installed at startup by its initializer.
              MissingClass is ignored because some dependency versions do not bring the receiver at all. -->

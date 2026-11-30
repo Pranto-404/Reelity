@@ -3,6 +3,7 @@ package io.github.pranto404.reelity.store
 import android.content.Context
 import android.util.AtomicFile
 import io.github.pranto404.reelity.apps.TargetApp
+import io.github.pranto404.reelity.core.BlockLevel
 import java.io.File
 import java.io.FileNotFoundException
 import org.json.JSONObject
@@ -47,6 +48,17 @@ class SettingsStore(context: Context) {
         val android = json.optJSONObject("android") ?: JSONObject().also { json.put("android", it) }
         val limits = android.optJSONObject("appLimitsMin") ?: JSONObject().also { android.put("appLimitsMin", it) }
         if (minutes > 0) limits.put(app.key, minutes.coerceAtMost(MAX_LIMIT_MIN)) else limits.remove(app.key)
+        write(json)
+    }
+
+    /** The restriction level key (`gentle`, `balanced`, `strict`), as in the extension; balanced by default. */
+    fun level(): BlockLevel = BlockLevel.fromKey(read().optJSONObject("block")?.optString("level"))
+
+    @Synchronized
+    fun setLevel(level: BlockLevel) {
+        val json = read()
+        val block = json.optJSONObject("block") ?: JSONObject().also { json.put("block", it) }
+        block.put("level", level.key)
         write(json)
     }
 
