@@ -24,7 +24,12 @@ PY
   )
   adb shell input tap "$x" "$y"
 }
-put_file() { adb exec-in "run-as $PKG sh -c 'mkdir -p files && cat > files/$1'" < "$2"; }
+# Writes $2 (a local file) into the app's private files/$1. Debug builds only (run-as).
+put_file() {
+  adb push "$2" "/data/local/tmp/reelity-$1" >/dev/null
+  adb shell "cat /data/local/tmp/reelity-$1 | run-as $PKG sh -c 'mkdir -p files; cat > files/$1'"
+  adb shell rm -f "/data/local/tmp/reelity-$1"
+}
 focus() { adb shell dumpsys window | grep -m1 mCurrentFocus || true; }
 
 step "Install Reelity (debug) and the fake reel app"
