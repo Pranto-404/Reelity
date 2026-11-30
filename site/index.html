@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#2a78d6">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/motion.css">
 <script src="/assets/site.js" defer></script>
 </head>
 <body>
@@ -22,13 +23,14 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2a78d6"/><stop offset="1" stop-color="#0e8a8f"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg1)"/><circle cx="16" cy="16" r="9.2" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/><path d="M16 6.8A9.2 9.2 0 1 1 6.8 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="6.8" cy="16" r="2.7" fill="#fff"/><path d="M13.7 12.6v6.8l5.6-3.4z" fill="#fff" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
       Reelity
     </a>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" id="nav" aria-label="Main">
       <a href="#how"><span class="en">How it works</span><span class="bn">কীভাবে কাজ করে</span></a>
       <a href="#features"><span class="en">Features</span><span class="bn">ফিচার</span></a>
       <a href="#privacy"><span class="en">Privacy</span><span class="bn">প্রাইভেসি</span></a>
       <a href="#get"><span class="en">Get Reelity</span><span class="bn">ডাউনলোড</span></a>
       <a href="https://github.com/Pranto-404/Reelity">GitHub</a>
     </nav>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
@@ -49,16 +51,27 @@
       </div>
       <div class="apps" aria-label="Works with"><span>YouTube Shorts</span><span>Instagram Reels</span><span>TikTok</span><span>Facebook Reels</span></div>
     </div>
-    <div class="stack">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="/assets/shots/3-block-screen.png" width="1280" height="800" alt="The Reelity block screen over a reel, with a big Leave reels button"></div>    </div>
+    <div class="demo" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="phone">
+        <div class="feed"><div class="reel"><i></i></div><div class="reel"><i></i></div><div class="reel"><i></i></div><div class="reel"><i></i></div></div>
+        <div class="island"><span class="dot"></span><b data-reels>12</b><span class="en">reels</span><span class="bn">রিল</span><em><span data-min>4</span> <span class="en">min</span><span class="bn">মিনিট</span></em></div>
+        <div class="plus">+1</div>
+        <div class="nudge"><b><span class="en">Take a breath?</span><span class="bn">একটু থামবেন?</span></b><span><span class="en">80% of today’s limit</span><span class="bn">আজকের লিমিটের ৮০%</span></span><div class="row"><span class="lb"><span class="en">Leave reels</span><span class="bn">রিল ছাড়ুন</span></span><span class="mb"><span class="en">1 more</span><span class="bn">আর ১টা</span></span></div></div>
+        <div class="blocked"><div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><b><span class="en">Reels are blocked</span><span class="bn">রিল ব্লক করা</span></b><span><span class="en">Daily limit reached</span><span class="bn">দৈনিক লিমিট শেষ</span></span><span class="lb"><span class="en">Leave reels</span><span class="bn">রিল ছাড়ুন</span></span></div>
+        <div class="side"><i></i><i></i><i></i></div>
+      </div>
+      <div class="tag t1">YouTube Shorts</div><div class="tag t2">Instagram Reels</div><div class="tag t3">TikTok</div>
+      <div class="meter"><span><span class="en">Today</span><span class="bn">আজ</span></span><div class="bar"><i data-meter></i></div><b><span data-pct>40</span>%</b></div>
+    </div>
   </div>
 </section>
 
 <div class="strip">
   <div class="wrap">
-    <div><b>4</b><span class="en">apps covered</span><span class="bn">টি অ্যাপে কাজ করে</span></div>
-    <div><b>0</b><span class="en">network requests</span><span class="bn">নেটওয়ার্ক রিকোয়েস্ট</span></div>
-    <div><b>2</b><span class="en">permissions only</span><span class="bn">টি পারমিশন মাত্র</span></div>
+    <div><b data-count="4">4</b><span class="en">apps covered</span><span class="bn">টি অ্যাপে কাজ করে</span></div>
+    <div><b data-count="0">0</b><span class="en">network requests</span><span class="bn">নেটওয়ার্ক রিকোয়েস্ট</span></div>
+    <div><b data-count="2">2</b><span class="en">permissions only</span><span class="bn">টি পারমিশন মাত্র</span></div>
     <div><b>MIT</b><span class="en">free &amp; open source</span><span class="bn">ফ্রি ও ওপেন সোর্স</span></div>
   </div>
 </div>
@@ -85,25 +98,90 @@
       <h2><span class="en">One reel, five gates.</span><span class="bn">একটা রিল, পাঁচটা ধাপ।</span></h2>
       <p><span class="en">Gentle by default. Strict only if you ask for it.</span><span class="bn">স্বাভাবিকভাবে নরম। আপনি চাইলে তবেই কড়া।</span></p>
     </div>
-    <ol class="steps">
-      <li><h3><span class="en">Detect</span><span class="bn">শনাক্ত</span></h3><p><span class="en">Knows when a reel feed is open on any of the 4 apps.</span><span class="bn">৪টা অ্যাপের যেকোনোটায় রিল ফিড খুললে বুঝতে পারে।</span></p></li>
-      <li><h3><span class="en">Count</span><span class="bn">গণনা</span></h3><p><span class="en">A reel counts after 2 s of playing; a loop counts once.</span><span class="bn">২ সেকেন্ড চললে একটা রিল গোনা হয়; বারবার লুপ হলেও একবারই।</span></p></li>
-      <li><h3><span class="en">Nudge</span><span class="bn">মনে করানো</span></h3><p><span class="en">At 80% of your limit, a calm pause. "Leave reels" is the big button.</span><span class="bn">লিমিটের ৮০%-এ একটা শান্ত বিরতি। "Leave reels" সবচেয়ে বড় বোতাম।</span></p></li>
-      <li><h3><span class="en">Friction</span><span class="bn">বাধা</span></h3><p><span class="en">To go on: wait, then type a sentence. Each unblock is a strike.</span><span class="bn">চালিয়ে যেতে: অপেক্ষা করুন, তারপর একটা বাক্য লিখুন। প্রতিবার আনব্লক একটা স্ট্রাইক।</span></p></li>
-      <li><h3><span class="en">Lockout</span><span class="bn">লকআউট</span></h3><p><span class="en">Strikes used up: reels lock for hours. One 5-minute break at a time.</span><span class="bn">স্ট্রাইক শেষ: কয়েক ঘণ্টার জন্য রিল বন্ধ। একবারে ৫ মিনিটের বিরতি।</span></p></li>
-    </ol>
-    <div class="gap"></div>
-    <div class="scroll">
-      <table class="table">
-        <thead><tr><th><span class="en">Level</span><span class="bn">লেভেল</span></th><th><span class="en">Wait</span><span class="bn">অপেক্ষা</span></th><th><span class="en">Unblocks</span><span class="bn">আনব্লক</span></th><th><span class="en">Then locked for</span><span class="bn">তারপর লক</span></th></tr></thead>
-        <tbody>
-          <tr><td><span class="en">Less restriction</span><span class="bn">কম কড়া</span></td><td>10 s</td><td><span class="en">5 within 1 h</span><span class="bn">১ ঘণ্টায় ৫টা</span></td><td>1 h</td></tr>
-          <tr class="def"><td><span class="en">Restricted</span><span class="bn">কড়া</span><span class="tag"><span class="en">default</span><span class="bn">ডিফল্ট</span></span></td><td>30 s</td><td><span class="en">3 within 3 h</span><span class="bn">৩ ঘণ্টায় ৩টা</span></td><td>6 h</td></tr>
-          <tr><td><span class="en">Full restriction</span><span class="bn">পুরো কড়া</span></td><td>60 s</td><td><span class="en">2 within 24 h</span><span class="bn">২৪ ঘণ্টায় ২টা</span></td><td>12 h</td></tr>
-        </tbody>
-      </table>
+    <div class="gates">
+      <div class="gtabs" role="tablist" aria-label="Five gates">
+        <button type="button" role="tab" id="gt0" aria-controls="gp0" aria-selected="true" tabindex="0"><em>1</em><span class="en">Detect</span><span class="bn">শনাক্ত</span><i class="prog"></i></button>
+        <button type="button" role="tab" id="gt1" aria-controls="gp1" aria-selected="false" tabindex="-1"><em>2</em><span class="en">Count</span><span class="bn">গণনা</span><i class="prog"></i></button>
+        <button type="button" role="tab" id="gt2" aria-controls="gp2" aria-selected="false" tabindex="-1"><em>3</em><span class="en">Nudge</span><span class="bn">মনে করানো</span><i class="prog"></i></button>
+        <button type="button" role="tab" id="gt3" aria-controls="gp3" aria-selected="false" tabindex="-1"><em>4</em><span class="en">Friction</span><span class="bn">বাধা</span><i class="prog"></i></button>
+        <button type="button" role="tab" id="gt4" aria-controls="gp4" aria-selected="false" tabindex="-1"><em>5</em><span class="en">Lockout</span><span class="bn">লকআউট</span><i class="prog"></i></button>
+      </div>
+      <div class="gpanel" role="tabpanel" id="gp0" aria-labelledby="gt0">
+        <div class="gtext"><h3><span class="en">Detect</span><span class="bn">শনাক্ত</span></h3><p><span class="en">Knows when a reel feed is open on any of the 4 apps, from the address or the app in front.</span><span class="bn">৪টা অ্যাপের যেকোনোটায় রিল ফিড খুললে ঠিকানা বা সামনের অ্যাপ দেখে বুঝতে পারে।</span></p></div>
+        <div class="gmock" aria-hidden="true"><div class="m-url"><span class="lockico"></span>youtube.com<b>/shorts/</b>…</div><div class="m-ok"><span class="en">Reel feed detected</span><span class="bn">রিল ফিড শনাক্ত</span></div></div>
+      </div>
+      <div class="gpanel" role="tabpanel" id="gp1" aria-labelledby="gt1" hidden>
+        <div class="gtext"><h3><span class="en">Count</span><span class="bn">গণনা</span></h3><p><span class="en">A reel counts after 2 seconds of playing; a looping reel counts once. Time runs only while it plays.</span><span class="bn">২ সেকেন্ড চললে একটা রিল গোনা হয়; লুপ হলেও একবারই। ভিডিও চললেই শুধু সময় গোনে।</span></p></div>
+        <div class="gmock" aria-hidden="true"><div class="m-island"><span class="dot"></span><b>37</b> <span class="en">reels</span><span class="bn">রিল</span> · <em>14 <span class="en">min</span><span class="bn">মিনিট</span></em></div><div class="m-plus">+1</div></div>
+      </div>
+      <div class="gpanel" role="tabpanel" id="gp2" aria-labelledby="gt2" hidden>
+        <div class="gtext"><h3><span class="en">Nudge</span><span class="bn">মনে করানো</span></h3><p><span class="en">At 80% of your limit, a calm pause. “Leave reels” is the biggest, first button.</span><span class="bn">লিমিটের ৮০%-এ একটা শান্ত বিরতি। “Leave reels” সবচেয়ে বড়, প্রথম বোতাম।</span></p></div>
+        <div class="gmock" aria-hidden="true"><div class="m-card"><b><span class="en">Take a breath?</span><span class="bn">একটু থামবেন?</span></b><span><span class="en">That’s 24 reels in a row.</span><span class="bn">টানা ২৪টা রিল।</span></span><div class="row"><span class="lb"><span class="en">Leave reels</span><span class="bn">রিল ছাড়ুন</span></span><span class="mb"><span class="en">1 more</span><span class="bn">আর ১টা</span></span></div></div></div>
+      </div>
+      <div class="gpanel" role="tabpanel" id="gp3" aria-labelledby="gt3" hidden>
+        <div class="gtext"><h3><span class="en">Friction</span><span class="bn">বাধা</span></h3><p><span class="en">To go on past a block: wait, then type a sentence. Each unblock is a strike.</span><span class="bn">ব্লকের পরেও চালাতে চাইলে: অপেক্ষা, তারপর একটা বাক্য লেখা। প্রতিটা আনব্লক একটা স্ট্রাইক।</span></p></div>
+        <div class="gmock" aria-hidden="true"><div class="m-card"><div class="m-ring"><span>18</span></div><span class="m-type">I choose to keep scrol<i></i></span><div class="m-dots"><i class="on"></i><i></i><i></i></div></div></div>
+      </div>
+      <div class="gpanel" role="tabpanel" id="gp4" aria-labelledby="gt4" hidden>
+        <div class="gtext"><h3><span class="en">Lockout</span><span class="bn">লকআউট</span></h3><p><span class="en">Strikes used up: reels lock for hours, whatever you type. One 5-minute break at a time.</span><span class="bn">স্ট্রাইক শেষ: যা-ই লিখুন, কয়েক ঘণ্টা রিল বন্ধ। একবারে ৫ মিনিটের বিরতি।</span></p></div>
+        <div class="gmock" aria-hidden="true"><div class="m-card lockcard"><div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><b><span class="en">Locked until 21:40</span><span class="bn">২১:৪০ পর্যন্ত লক</span></b><span><span class="en">3 of 3 unblocks used</span><span class="bn">৩টার ৩টা আনব্লক শেষ</span></span></div></div>
+      </div>
     </div>
-    <p class="note"><span class="en">Easy to set strong, slow to weaken: Full restriction cannot be loosened while it runs.</span><span class="bn">কড়া করা সহজ, ঢিলে করা ধীর: Full restriction চলার সময় ঢিলে করা যায় না।</span></p>
+
+    <div class="levels">
+      <div class="lhead"><h3><span class="en">Pick how strict</span><span class="bn">কতটা কড়া হবে বেছে নিন</span></h3><p><span class="en">Easy to set strong, slow to weaken: Full restriction cannot be loosened while it runs.</span><span class="bn">কড়া করা সহজ, ঢিলে করা ধীর: Full restriction চলার সময় ঢিলে করা যায় না।</span></p></div>
+      <div class="lpick" role="radiogroup" aria-label="Restriction level">
+        <button type="button" role="radio" data-level="gentle" data-wait="10" data-strikes="5" data-window="1" data-lock="1" aria-checked="false"><span class="en">Less restriction</span><span class="bn">কম কড়া</span></button>
+        <button type="button" role="radio" data-level="balanced" data-wait="30" data-strikes="3" data-window="3" data-lock="6" aria-checked="true"><span class="en">Restricted</span><span class="bn">কড়া</span><span class="tag"><span class="en">default</span><span class="bn">ডিফল্ট</span></span></button>
+        <button type="button" role="radio" data-level="strict" data-wait="60" data-strikes="2" data-window="24" data-lock="12" aria-checked="false"><span class="en">Full restriction</span><span class="bn">পুরো কড়া</span></button>
+      </div>
+      <div class="lmeters">
+        <div class="lm"><span><span class="en">Wait before unblocking</span><span class="bn">আনব্লকের আগে অপেক্ষা</span></span><div class="lbar"><i data-bar="wait"></i></div><b><span data-val="wait">30</span> s</b></div>
+        <div class="lm"><span><span class="en">Unblocks before a lock</span><span class="bn">লকের আগে আনব্লক</span></span><div class="lbar"><i data-bar="strikes"></i></div><b><span data-val="strikes">3</span> <span class="en">in</span><span class="bn">/</span> <span data-val="window">3</span> h</b></div>
+        <div class="lm"><span><span class="en">Then locked for</span><span class="bn">তারপর লক</span></span><div class="lbar"><i data-bar="lock"></i></div><b><span data-val="lock">6</span> h</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <div class="head">
+      <div class="k"><span class="en">Try it</span><span class="bn">নিজে দেখুন</span></div>
+      <h2><span class="en">Feel the friction.</span><span class="bn">বাধাটা নিজে অনুভব করুন।</span></h2>
+      <p><span class="en">This is how unblocking feels. Here the wait is 10 seconds; on Restricted it is 30.</span><span class="bn">আনব্লক করতে এমনই লাগে। এখানে অপেক্ষা ১০ সেকেন্ড; Restricted লেভেলে ৩০।</span></p>
+    </div>
+    <div class="trybox" data-state="blocked">
+      <div class="tb-blocked">
+        <div class="lock"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3><span class="en">Reels are blocked</span><span class="bn">রিল ব্লক করা</span></h3>
+        <p><span class="en">You reached today’s limit on TikTok.</span><span class="bn">আজ TikTok-এর লিমিট শেষ।</span></p>
+        <button type="button" class="btn primary" data-try="leave"><span class="en">Leave reels</span><span class="bn">রিল ছাড়ুন</span></button>
+        <button type="button" class="linkbtn" data-try="start"><span class="en">I need to continue</span><span class="bn">আমাকে চালিয়ে যেতে হবে</span></button>
+      </div>
+      <div class="tb-wait">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="arc" cx="60" cy="60" r="52"/></svg><b data-left>10</b></div>
+        <p><span class="en">Take a breath. Do you still want to?</span><span class="bn">একটু শ্বাস নিন। এখনো কি চান?</span></p>
+      </div>
+      <div class="tb-type">
+        <p><span class="en">Type this sentence:</span><span class="bn">এই বাক্যটা লিখুন:</span></p>
+        <p class="sentence">“I choose to keep scrolling”</p>
+        <input type="text" data-try="input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Sentence">
+        <button type="button" class="btn primary" data-try="unlock" disabled><span class="en">Unblock for 5 minutes</span><span class="bn">৫ মিনিটের জন্য আনব্লক</span></button>
+      </div>
+      <div class="tb-done">
+        <div class="okmark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3 data-done-title><span class="en">5-minute break started</span><span class="bn">৫ মিনিটের বিরতি শুরু</span></h3>
+        <p><span class="en">That was strike 1 of 3. After the third, the app locks for 6 hours.</span><span class="bn">এটা ৩টার মধ্যে ১ নম্বর স্ট্রাইক। তৃতীয়টার পর অ্যাপ ৬ ঘণ্টার জন্য লক।</span></p>
+        <button type="button" class="linkbtn" data-try="reset"><span class="en">Try again</span><span class="bn">আবার দেখুন</span></button>
+      </div>
+      <div class="tb-left">
+        <div class="okmark"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h3><span class="en">Good choice.</span><span class="bn">ভালো সিদ্ধান্ত।</span></h3>
+        <p><span class="en">Leaving is always the easiest button. No strike, no lecture.</span><span class="bn">বের হওয়াই সবসময় সবচেয়ে সহজ। কোনো স্ট্রাইক নেই, কোনো উপদেশ নেই।</span></p>
+        <button type="button" class="linkbtn" data-try="reset"><span class="en">Try again</span><span class="bn">আবার দেখুন</span></button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -122,11 +200,12 @@
       <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg></div><h3><span class="en">Your data, your call</span><span class="bn">আপনার ডেটা, আপনার সিদ্ধান্ত</span></h3><p><span class="en">Export as JSON or CSV, or delete everything with one click.</span><span class="bn">JSON বা CSV হিসেবে এক্সপোর্ট করুন, অথবা এক ক্লিকে সব মুছে ফেলুন।</span></p></div>
     </div>
 
+    <dialog class="lightbox" aria-label="Screenshot"><img alt=""><button type="button" class="close" aria-label="Close">×</button></dialog>
     <div class="gallery" aria-label="Screenshots">
-      <figure class="wide"><div class="shot"><img src="/assets/shots/1-overview.png" width="1280" height="800" alt="The Reelity dashboard with charts" loading="lazy"></div><figcaption><span class="en">Dashboard: your day, week and patterns.</span><span class="bn">ড্যাশবোর্ড: আপনার দিন, সপ্তাহ আর অভ্যাস।</span></figcaption></figure>
-      <figure><div class="shot"><img src="/assets/shots/2-island-open.png" width="1280" height="800" alt="The counter island opened on a reel" loading="lazy"></div><figcaption><span class="en">The island on a reel.</span><span class="bn">রিলের উপর আইল্যান্ড।</span></figcaption></figure>
-      <figure><div class="shot"><img src="/assets/shots/4-block-settings.png" width="1280" height="800" alt="Block settings with levels and schedules" loading="lazy"></div><figcaption><span class="en">Levels, schedules and focus.</span><span class="bn">লেভেল, শিডিউল আর ফোকাস।</span></figcaption></figure>
-      <figure class="wide"><div class="shot"><img src="/assets/shots/3-block-screen.png" width="1280" height="800" alt="The block screen" loading="lazy"></div><figcaption><span class="en">A calm block screen. The exit is the biggest button.</span><span class="bn">শান্ত ব্লক স্ক্রিন। বের হওয়ার বোতামটাই সবচেয়ে বড়।</span></figcaption></figure>
+      <figure class="wide"><button type="button" class="shot zoom" data-full="/assets/shots/1-overview.png"><img src="/assets/shots/1-overview.png" width="1280" height="800" alt="The Reelity dashboard with charts" loading="lazy"></button><figcaption><span class="en">Dashboard: your day, week and patterns.</span><span class="bn">ড্যাশবোর্ড: আপনার দিন, সপ্তাহ আর অভ্যাস।</span></figcaption></figure>
+      <figure><button type="button" class="shot zoom" data-full="/assets/shots/2-island-open.png"><img src="/assets/shots/2-island-open.png" width="1280" height="800" alt="The counter island opened on a reel" loading="lazy"></button><figcaption><span class="en">The island on a reel.</span><span class="bn">রিলের উপর আইল্যান্ড।</span></figcaption></figure>
+      <figure><button type="button" class="shot zoom" data-full="/assets/shots/4-block-settings.png"><img src="/assets/shots/4-block-settings.png" width="1280" height="800" alt="Block settings with levels and schedules" loading="lazy"></button><figcaption><span class="en">Levels, schedules and focus.</span><span class="bn">লেভেল, শিডিউল আর ফোকাস।</span></figcaption></figure>
+      <figure class="wide"><button type="button" class="shot zoom" data-full="/assets/shots/3-block-screen.png"><img src="/assets/shots/3-block-screen.png" width="1280" height="800" alt="The block screen" loading="lazy"></button><figcaption><span class="en">A calm block screen. The exit is the biggest button.</span><span class="bn">শান্ত ব্লক স্ক্রিন। বের হওয়ার বোতামটাই সবচেয়ে বড়।</span></figcaption></figure>
     </div>
   </div>
 </section>
