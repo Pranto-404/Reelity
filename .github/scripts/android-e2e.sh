@@ -52,6 +52,10 @@ put_file() {
   adb shell rm -f "/data/local/tmp/reelity-$1"
 }
 focus() { adb shell dumpsys window | grep -m1 mCurrentFocus || true; }
+# Screenshot only (for windows uiautomator cannot read).
+snap() { adb exec-out screencap -p > "$OUT/$1.png"; }
+# Fails unless the focused window belongs to $1.
+in_front() { focus | tee "$OUT/$2-focus.txt"; grep -q "$1" "$OUT/$2-focus.txt" || { echo "FAIL: $1 is not in front ($2)"; exit 1; }; }
 
 step "Install Reelity (debug) and the fake reel app"
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk
@@ -85,31 +89,28 @@ if grep -q "Turn on the blocker" "$OUT/2-home-blocker-on.xml"; then echo "FAIL: 
 step "Use the fake TikTok past the limit: the timer must open the block screen"
 adb shell am start -W -n "$FAKE/io.github.pranto404.fakereels.FakeReelsActivity" >/dev/null
 sleep 80
-shot 3-blocked
-has 3-blocked "Time is up on TikTok"
-has 3-blocked "Leave TikTok"
+snap 3-blocked
+in_front BlockActivity 3-blocked
 
-step "Unblock: wait, type the sentence, get a 5-minute break"
-tap 3-blocked "I need to continue"
-sleep 33
-shot 4-type
-has 4-type "To continue, type this sentence"
-python3 - "$OUT/4-type.xml" <<'PY' > "$OUT/field.txt"
-import re, sys, xml.etree.ElementTree as ET
-for n in ET.parse(sys.argv[1]).iter('node'):
-    if n.get('class', '').endswith('EditText'):
-        a, b, c, d = map(int, re.findall(r'\d+', n.get('bounds'))); print((a + c) // 2, (b + d) // 2); break
-PY
-read -r fx fy < "$OUT/field.txt"
-adb shell input tap "$fx" "$fy"
+step "Unblock: wait, type the sentence (Done key), get a 5-minute break"
+# uiautomator cannot read the block window on this emulator, so tap by screen position (the button sits at 2/3 height)
+read -r W H < <(adb shell wm size | tail -1 | sed 's/.*: //; s/x/ /')
+adb shell input tap $((W / 2)) $((H * 426 / 640))
+sleep 34
+snap 4-type
 adb shell input text "I%schoose%sto%skeep%sscrolling"
-sleep 2
-shot 5-typed
-tap 5-typed "Unblock for 5 minutes"
+sleep 1
+snap 5-typed
+adb shell input keyevent KEYCODE_ENTER
 sleep 3
-focus | tee "$OUT/focus-after-unlock.txt"
-grep -q "$FAKE" "$OUT/focus-after-unlock.txt" || { echo "FAIL: the reel app is not back in front after the unblock"; exit 1; }
-shot 6-on-break
+in_front "$FAKE" 6-after-unlock
+adb exec-out run-as "$PKG" cat files/blockstate.json | tee "$OUT/blockstate-after-unlock.json"; echo
+python3 - "$OUT/blockstate-after-unlock.json" <<'PY' || { echo "FAIL: no break was saved"; exit 1; }
+import json, sys
+s = json.load(open(sys.argv[1]))["apps"]["tiktok"]
+assert s["breakUntil"] > 0 and len(s["unlocks"]) == 1, s
+print("break saved, 1 strike")
+PY
 
 step "Home shows the break; a lockout blocks even under the limit"
 adb shell am start -W -n "$PKG/io.github.pranto404.reelity.MainActivity" >/dev/null
@@ -125,14 +126,14 @@ adb shell input keyevent KEYCODE_HOME
 sleep 2
 adb shell am start -W -n "$FAKE/io.github.pranto404.fakereels.FakeReelsActivity" >/dev/null
 sleep 5
-shot 8-locked
-has 8-locked "TikTok is locked"
+snap 8-locked
+in_front BlockActivity 8-locked
 
 step "Back leaves to the home screen"
 adb shell input keyevent KEYCODE_BACK
 sleep 3
 focus | tee "$OUT/focus-after-leave.txt"
-if grep -q "$FAKE" "$OUT/focus-after-leave.txt"; then echo "FAIL: still in the reel app after Leave"; exit 1; fi
+if grep -q "$FAKE\|BlockActivity" "$OUT/focus-after-leave.txt"; then echo "FAIL: still in the reel app or the block screen after Back"; exit 1; fi
 
 echo
 echo "ALL E2E CHECKS PASSED"

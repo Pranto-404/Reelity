@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -34,10 +35,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -107,6 +111,7 @@ private fun BlockScreen(app: TargetApp, onLeave: () -> Unit, onUnlocked: () -> U
     var refused by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
     val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    val field = remember { FocusRequester() }
     val time = remember(locale) { DateFormat.getTimeInstance(DateFormat.SHORT, locale) }
 
     LaunchedEffect(step) {
@@ -117,6 +122,7 @@ private fun BlockScreen(app: TargetApp, onLeave: () -> Unit, onUnlocked: () -> U
             }
             step = Step.TYPE
         }
+        if (step == Step.TYPE) field.requestFocus()
     }
 
     Box(Modifier.fillMaxSize().background(colors.surface).safeDrawingPadding(), contentAlignment = Alignment.Center) {
@@ -157,20 +163,28 @@ private fun BlockScreen(app: TargetApp, onLeave: () -> Unit, onUnlocked: () -> U
                     Step.TYPE -> {
                         Text(stringResource(R.string.block_type), textAlign = TextAlign.Center)
                         Text("“${rules.sentence}”", fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+                        val matches = BlockRules.sentenceMatches(typed, rules.sentence)
+                        val tryUnlock = {
+                            if (Gate.unlock(context, app)) onUnlocked() else {
+                                refused = true
+                                view = Gate.view(context, app)
+                            }
+                        }
                         OutlinedTextField(
                             value = typed,
                             onValueChange = { typed = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
+                            modifier = Modifier.fillMaxWidth().focusRequester(field),
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(
+                                capitalization = KeyboardCapitalization.None,
+                                autoCorrectEnabled = false,
+                                imeAction = ImeAction.Done,
+                            ),
+                            keyboardActions = KeyboardActions(onDone = { if (matches) tryUnlock() }),
                         )
                         Button(
-                            enabled = BlockRules.sentenceMatches(typed, rules.sentence),
-                            onClick = {
-                                if (Gate.unlock(context, app)) onUnlocked() else {
-                                    refused = true
-                                    view = Gate.view(context, app)
-                                }
-                            },
+                            enabled = matches,
+                            onClick = tryUnlock,
                         ) { Text(stringResource(R.string.block_unlock, rules.breakMin)) }
                         if (refused) Text(stringResource(R.string.block_refused), color = colors.error, textAlign = TextAlign.Center)
                     }
