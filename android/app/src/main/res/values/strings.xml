@@ -2,6 +2,23 @@
 <resources>
     <string name="app_name" translatable="false">Reelity</string>
     <string name="welcome_tagline">Know your scroll. Stay in control.</string>
-    <string name="welcome_privacy">No account. No internet.</string>
-    <string name="welcome_status">Early preview: counting and blocking reels come in the next builds.</string>
+    <string name="welcome_privacy">No account. No internet. Everything stays on this phone.</string>
+    <string name="home_next">Coming next: a calm block screen when you reach a limit.</string>
+    <string name="home_today_title">Today on reel apps</string>
+    <string name="access_title">Turn on usage access</string>
+    <string name="access_body">Reelity reads how long YouTube, Instagram, TikTok and Facebook were open, from Android\'s own usage history. The numbers stay on this phone: Reelity has no internet permission.</string>
+    <string name="access_hint">In the list, tap Reelity and allow it, then come back.</string>
+    <string name="access_button">Open settings</string>
+    <string name="duration_hm">%1$d h %2$d min</string>
+    <string name="duration_m">%1$d min</string>
+    <string name="limit_none">No limit</string>
+    <string name="limit_value">Daily limit: %1$d min</string>
+    <string name="limit_over">Over your %1$d min limit</string>
+    <string name="limit_dialog_title">Daily limit for %1$s</string>
+    <string name="limit_dialog_note">The block screen for limits arrives in the next build. For now, the bar turns red.</string>
+    <string name="not_installed">Not installed</string>
+    <string name="week_title">Last 7 days</string>
+    <string name="week_unit">Minutes per day on all four apps.</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
 </resources>

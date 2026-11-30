@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="welcome_tagline">আপনার স্ক্রল জানুন। নিয়ন্ত্রণ রাখুন নিজের হাতে।</string>
-    <string name="welcome_privacy">অ্যাকাউন্ট লাগে না। ইন্টারনেট লাগে না।</string>
-    <string name="welcome_status">প্রাথমিক সংস্করণ: রিল গোনা আর ব্লক করার সুবিধা আসছে পরের সংস্করণগুলোতে।</string>
+    <string name="welcome_privacy">অ্যাকাউন্ট লাগে না। ইন্টারনেট লাগে না। সব তথ্য এই ফোনেই থাকে।</string>
+    <string name="home_next">পরের সংস্করণে: লিমিট শেষ হলে একটা শান্ত ব্লক স্ক্রিন।</string>
+    <string name="home_today_title">আজ রিল অ্যাপে</string>
+    <string name="access_title">ইউসেজ অ্যাক্সেস চালু করুন</string>
+    <string name="access_body">YouTube, Instagram, TikTok আর Facebook কতক্ষণ খোলা ছিল, Reelity তা অ্যান্ড্রয়েডের নিজের ব্যবহারের হিসাব থেকে পড়ে। সংখ্যাগুলো এই ফোনেই থাকে: Reelity-র ইন্টারনেট পারমিশনই নেই।</string>
+    <string name="access_hint">তালিকায় Reelity-তে ট্যাপ করে অনুমতি দিন, তারপর ফিরে আসুন।</string>
+    <string name="access_button">সেটিংস খুলুন</string>
+    <string name="duration_hm">%1$d ঘণ্টা %2$d মিনিট</string>
+    <string name="duration_m">%1$d মিনিট</string>
+    <string name="limit_none">লিমিট নেই</string>
+    <string name="limit_value">দৈনিক লিমিট: %1$d মিনিট</string>
+    <string name="limit_over">আপনার %1$d মিনিটের লিমিট পার হয়েছে</string>
+    <string name="limit_dialog_title">%1$s-এর দৈনিক লিমিট</string>
+    <string name="limit_dialog_note">লিমিটের ব্লক স্ক্রিন আসছে পরের সংস্করণে। আপাতত বারটা লাল হয়ে যায়।</string>
+    <string name="not_installed">ইনস্টল নেই</string>
+    <string name="week_title">গত ৭ দিন</string>
+    <string name="week_unit">চারটা অ্যাপে প্রতিদিন কত মিনিট।</string>
+    <string name="save">সেভ করুন</string>
+    <string name="cancel">বাতিল</string>
 </resources>
