@@ -106,7 +106,8 @@ private fun BlockScreen(app: TargetApp, onLeave: () -> Unit, onUnlocked: () -> U
     var typed by remember { mutableStateOf("") }
     var refused by remember { mutableStateOf(false) }
     val colors = MaterialTheme.colorScheme
-    val time = remember { DateFormat.getTimeInstance(DateFormat.SHORT) }
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    val time = remember(locale) { DateFormat.getTimeInstance(DateFormat.SHORT, locale) }
 
     LaunchedEffect(step) {
         if (step == Step.WAIT) {

@@ -243,7 +243,7 @@ private fun AppRow(app: TargetApp, ms: Long, limitMin: Int, installed: Boolean, 
                 Text(note, style = MaterialTheme.typography.bodySmall, color = if (over) colors.error else colors.onSurfaceVariant, modifier = Modifier.weight(1f))
                 if (!installed) Text(stringResource(R.string.not_installed), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             }
-            val clock = DateFormat.getTimeInstance(DateFormat.SHORT)
+            val clock = DateFormat.getTimeInstance(DateFormat.SHORT, LocalConfiguration.current.locales[0])
             when (status) {
                 is BlockStatus.OnBreak -> Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.status_break, clock.format(Date(status.until))), style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
