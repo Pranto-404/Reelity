@@ -1,0 +1,59 @@
+name: Android emulator test
+
+# Runs the whole-app blocker end to end on an Android emulator: usage access, the 1-minute limit timer, the block
+# screen, wait + sentence + break, lockout and Leave. Screenshots are kept as an artifact. Not a required check.
+on:
+  pull_request:
+    paths: ['android/**', '.github/workflows/android-e2e.yml', '.github/scripts/android-e2e.sh']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: Emulator end-to-end
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/wrapper-validation@v6
+
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-provider: basic
+          cache-read-only: true
+
+      - name: Build Reelity (debug) and the fake reel app
+        working-directory: android
+        run: ./gradlew --stacktrace :app:assembleDebug :fakereels:assembleDebug
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash .github/scripts/android-e2e.sh
+
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-e2e-screens
+          path: e2e-out/
+          retention-days: 14

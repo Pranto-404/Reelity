@@ -32,6 +32,17 @@ android {
                 keyPassword = "android"
             }
         }
+        // The release key (PKCS12) is given only to android-release.yml, through repository secrets.
+        val releaseKey = providers.environmentVariable("RELEASE_KEYSTORE").orNull
+        if (releaseKey != null) {
+            create("release") {
+                storeFile = file(releaseKey)
+                storeType = "pkcs12"
+                storePassword = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD").get()
+                keyAlias = "reelity"
+                keyPassword = providers.environmentVariable("RELEASE_KEYSTORE_PASSWORD").get()
+            }
+        }
     }
 
     buildTypes {
@@ -40,7 +51,8 @@ android {
             applicationIdSuffix = ".debug"
         }
         release {
-            // Unsigned here; android-release.yml signs it with the upload key.
+            // Unsigned in normal CI; signed when android-release.yml provides the release key.
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))

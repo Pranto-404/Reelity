@@ -22,4 +22,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "reelity"
 
-include(":core", ":app")
+include(":core", ":app", ":fakereels")
